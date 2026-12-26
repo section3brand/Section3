@@ -3,841 +3,484 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SECTION 3 — Drop 03 | GTA 6 × 2K Stream Storefront</title>
+  <title>SECTION 3 — Drop 03 | Vice Crimson × 2K Storefront</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <style>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style id="section3CoreStyles">
     :root {
-      --bg: #120f1a;
-      --surface: rgba(26, 22, 38, 0.78);
-      --surface-strong: rgba(38, 32, 54, 0.92);
-      --ink: #f4effa;
-      --muted: #b8aec9;
-      --hairline: rgba(212, 165, 255, 0.22);
-      --accent: #ff6b9d;
-      --accent-2: #68d8ff;
-      --accent-soft: rgba(255, 107, 157, 0.16);
-      --accent-glow: rgba(255, 107, 157, 0.28);
-      --radius-lg: 24px;
-      --radius-md: 16px;
-      --radius-pill: 999px;
-      --shadow: 0 22px 54px rgba(8, 6, 14, 0.45);
+      --bg-void: #090205;
+      --bg-crimson: #2a060e;
+      --glass: rgba(19, 6, 11, 0.72);
+      --glass-strong: rgba(31, 9, 17, 0.9);
+      --ink: #faf2f5;
+      --muted: #d4bec6;
+      --line: rgba(255, 132, 162, 0.24);
+      --rose: #ff2e63;
+      --cyan: #5ce1e6;
+      --gold: #ffd166;
     }
 
-    * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg-void);
       color: var(--ink);
-      background:
-        /* GTA 6 sunset dusk & neon vice haze */
-        radial-gradient(circle at 12% 14%, rgba(255, 107, 157, 0.34), transparent 44%),
-        radial-gradient(circle at 86% 18%, rgba(104, 216, 255, 0.26), transparent 48%),
-        radial-gradient(circle at 50% 96%, rgba(164, 118, 255, 0.26), transparent 58%),
-        /* Subtle 2K hardwood court grain overlay */
-        repeating-linear-gradient(
-          90deg,
-          rgba(255, 225, 195, 0.025) 0px,
-          rgba(255, 225, 195, 0.025) 2px,
-          transparent 2px,
-          transparent 28px
-        ),
-        linear-gradient(165deg, #161124 0%, #1d152e 48%, #100d18 100%);
+      font-family: "Instrument Sans", system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Secondary Streaming Rail */
-    .stream-bar {
-      margin-top: 18px;
-      padding: 14px 18px;
-      border-radius: var(--radius-md);
-      background: rgba(18, 14, 28, 0.78);
-      border: 1px solid rgba(104, 216, 255, 0.28);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
+    .font-cover { font-family: "Anton", Impact, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; }
+    .font-editorial { font-family: "Cormorant Garamond", Georgia, serif; }
+    .font-mono-tech { font-family: "JetBrains Mono", monospace; }
 
-    .stream-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--accent-2);
-      font-weight: 600;
-    }
-
-    .stream-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 12px var(--accent);
-    }
-
-    .stream-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .stream-tab {
-      padding: 6px 12px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--hairline);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--muted);
-      font-size: 0.76rem;
-      cursor: pointer;
-    }
-
-    .stream-tab.active {
-      background: rgba(104, 216, 255, 0.16);
-      border-color: rgba(104, 216, 255, 0.55);
-      color: var(--ink);
-    }
-
-    .wrap {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 28px 22px 72px;
-    }
-
-    /* Top Nav */
-    header.topbar {
-      position: sticky;
-      top: 14px;
-      z-index: 30;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 12px 18px;
-      border-radius: var(--radius-pill);
-      background: var(--surface);
-      backdrop-filter: blur(18px);
-      border: 1px solid var(--hairline);
-      box-shadow: 0 10px 30px rgba(43, 39, 51, 0.06);
-    }
-
-    .brand {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--ink);
-    }
-
-    .brand-mark {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.45rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-    }
-
-    .brand-tag {
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    nav.nav-links {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    nav.nav-links a,
-    .btn {
-      font-size: 0.8rem;
-      letter-spacing: 0.06em;
-      text-decoration: none;
-      color: var(--ink);
-      padding: 8px 14px;
-      border-radius: var(--radius-pill);
-      border: 1px solid transparent;
-      background: transparent;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      font-family: inherit;
-    }
-
-    nav.nav-links a:hover,
-    .btn-ghost:hover {
-      background: var(--accent-soft);
-      border-color: var(--hairline);
-    }
-
-    .btn-accent {
-      background: var(--accent);
-      color: #140f1d;
-      border-color: transparent;
-      font-weight: 500;
-    }
-
-    .btn-accent:hover {
-      filter: brightness(1.06);
-    }
-
-    /* Hero */
-    .hero {
-      margin-top: 26px;
-      padding: 36px 32px;
-      border-radius: var(--radius-lg);
-      background: var(--surface);
-      backdrop-filter: blur(18px);
-      border: 1px solid var(--hairline);
-      box-shadow: var(--shadow);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: auto -10% -45% -10%;
-      height: 260px;
-      background: radial-gradient(ellipse at center, var(--accent-glow), transparent 70%);
+    /* Full-bleed interactive 2K hardwood & Vice horizon canvas */
+    #courtCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
       pointer-events: none;
     }
 
-    .hero-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 20px;
-      position: relative;
+    /* Subtle editorial scanlines & cover vignette */
+    .cover-fx {
+      position: fixed;
+      inset: 0;
       z-index: 1;
-    }
-
-    .eyebrow {
-      font-size: 0.72rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-
-    h1 {
-      margin: 0;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(2.4rem, 5vw, 3.8rem);
-      font-weight: 500;
-      line-height: 1.02;
-      letter-spacing: 0.02em;
-    }
-
-    .hero-sub {
-      margin: 12px 0 0;
-      max-width: 58ch;
-      color: var(--muted);
-      font-size: 0.96rem;
-      line-height: 1.6;
-    }
-
-    .countdown {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .cd-box {
-      min-width: 68px;
-      padding: 10px 12px;
-      border-radius: var(--radius-md);
-      background: var(--surface-strong);
-      border: 1px solid var(--hairline);
-      text-align: center;
-    }
-
-    .cd-num {
-      display: block;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.55rem;
-      font-weight: 600;
-      line-height: 1.1;
-    }
-
-    .cd-lbl {
-      font-size: 0.65rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    /* Rack Controls */
-    .rack-bar {
-      margin-top: 28px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .filter-pills,
-    .motion-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .pill {
-      padding: 7px 13px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--hairline);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--muted);
-      font-size: 0.78rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .pill.active,
-    .pill:hover {
-      background: var(--accent-soft);
-      color: var(--ink);
-      border-color: rgba(126, 107, 156, 0.4);
-    }
-
-    /* Floating Garment Rack Transition */
-    .rack-viewport {
-      margin-top: 16px;
-      padding: 18px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--hairline);
+      pointer-events: none;
       background:
-        radial-gradient(circle at 20% 25%, rgba(164, 144, 198, 0.22), transparent 55%),
-        radial-gradient(circle at 80% 75%, rgba(226, 212, 202, 0.35), transparent 60%),
-        rgba(255, 255, 255, 0.05);
-      position: relative;
-      z-index: 1;
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.018) 0px,
+          rgba(255, 255, 255, 0.018) 1px,
+          transparent 1px,
+          transparent 3px
+        ),
+        radial-gradient(circle at 50% 38%, transparent 42%, rgba(5, 1, 3, 0.78) 100%);
+    }
+
+    .glass-panel {
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--line);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.52);
+    }
+
+    .glass-card {
+      background: var(--glass-strong);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--line);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(92, 225, 230, 0.55);
+      box-shadow: 0 18px 42px rgba(255, 46, 99, 0.16);
+    }
+
+    .btn-press {
+      transition: transform 0.16s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .btn-press:active { transform: scale(0.97); }
+
+    /* Cover-art poster tilt & laser border accent */
+    .poster-frame {
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, box-shadow 0.25s ease;
+    }
+    .poster-frame:hover {
+      box-shadow: 0 28px 70px rgba(255, 46, 99, 0.28), 0 0 0 1px rgba(92, 225, 230, 0.35);
+    }
+
+    /* Clean single-line horizontal garment rack */
+    .rack-viewport {
       overflow: hidden;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(9, 2, 5, 0.58);
+      mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
     }
 
     .rack-track {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-      transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
-      will-change: opacity, transform, filter;
+      display: flex;
+      gap: 12px;
+      padding: 14px;
+      width: max-content;
+      animation: singleLineGlide var(--rack-speed, 36s) linear infinite;
+      will-change: transform;
     }
 
-    .rack-track.is-transitioning {
-      opacity: 0;
-      transform: translateY(10px) scale(0.988);
-      filter: blur(5px);
-    }
-
-    .rack-track.paused .rack-item {
+    .rack-track.paused {
       animation-play-state: paused;
     }
 
-    @keyframes rackFloat {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
+    @keyframes singleLineGlide {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
     }
 
-    .rack-item {
-      padding: 16px 18px;
-      border-radius: var(--radius-md);
-      background: var(--surface-strong);
-      border: 1px solid var(--hairline);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-      box-shadow: 0 12px 28px rgba(56, 46, 74, 0.06);
-      animation: rackFloat var(--float-duration, 5.2s) ease-in-out infinite;
-    }
-
-    .rack-item:nth-child(2) { animation-delay: -1.1s; }
-    .rack-item:nth-child(3) { animation-delay: -2.3s; }
-    .rack-item:nth-child(4) { animation-delay: -3.4s; }
-
-    .rack-cat {
-      font-size: 0.68rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-
-    .rack-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.35rem;
-      font-weight: 600;
-      margin: 0;
-    }
-
-    .rack-meta {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    @media (max-width: 900px) {
-      .rack-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    @media (max-width: 540px) {
-      .rack-track { grid-template-columns: 1fr; }
-    }
-
-    /* Sections */
-    section.block {
-      margin-top: 38px;
-    }
-
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .section-head h2 {
-      margin: 0;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2rem;
-      font-weight: 500;
-    }
-
-    .section-head p {
-      margin: 0;
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 18px;
-    }
-
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      padding: 22px;
-      border-radius: var(--radius-lg);
-      background: var(--surface);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--hairline);
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .card h3 {
-      margin: 4px 0 6px;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.5rem;
-      font-weight: 600;
-    }
-
-    .card p {
-      margin: 0;
-      font-size: 0.88rem;
-      line-height: 1.55;
-      color: var(--muted);
-    }
-
-    .card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-top: 8px;
-      border-top: 1px solid var(--hairline);
-    }
-
-    .slot-badge {
-      font-size: 0.72rem;
-      color: var(--accent);
-      font-weight: 500;
-    }
-
-    /* Courtside Capture */
-    .capture-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      margin-top: 14px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .field label {
-      font-size: 0.74rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .field input {
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--hairline);
-      background: var(--surface-strong);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 0.9rem;
-    }
-
-    .status-msg {
-      font-size: 0.84rem;
-      color: var(--accent);
-      min-height: 1.2em;
-    }
-
-    /* Drawer */
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(34, 29, 44, 0.34);
-      backdrop-filter: blur(6px);
-      display: none;
-      justify-content: flex-end;
-      z-index: 60;
-    }
-
-    .drawer-backdrop.open { display: flex; }
-
-    .drawer {
-      width: min(520px, 100vw);
-      height: 100%;
-      background: #171224;
-      border-left: 1px solid var(--hairline);
-      padding: 24px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .slot-row {
-      padding: 12px;
-      border-radius: 14px;
-      background: rgba(34, 28, 49, 0.92);
-      border: 1px solid var(--hairline);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .slot-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-
-    .badge-live {
-      font-size: 0.68rem;
-      padding: 2px 8px;
-      border-radius: var(--radius-pill);
-      background: rgba(78, 145, 112, 0.14);
-      color: #2f6d4f;
-    }
-
-    .badge-staged {
-      font-size: 0.68rem;
-      padding: 2px 8px;
-      border-radius: var(--radius-pill);
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    textarea.export-box {
-      width: 100%;
-      min-height: 140px;
-      border-radius: 12px;
-      border: 1px solid var(--hairline);
-      padding: 12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.76rem;
-      background: rgba(34, 28, 49, 0.92);
-      color: var(--ink);
-    }
-
-    footer {
-      margin-top: 48px;
-      padding: 22px 4px 8px;
-      border-top: 1px solid var(--hairline);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 0.84rem;
-      color: var(--muted);
+    @media (prefers-reduced-motion: reduce) {
+      .rack-track { animation: none; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="topbar">
-      <a class="brand" href="#top">
-        <span class="brand-mark">SECTION 3</span>
-        <span class="brand-tag">Drop 03</span>
+  <!-- Full-bleed Vice Crimson × 2K Hardwood Perspective Canvas -->
+  <canvas id="courtCanvas" aria-hidden="true"></canvas>
+  <div class="cover-fx" aria-hidden="true"></div>
+
+  <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-10">
+    <!-- Top Bar -->
+    <header class="glass-panel rounded-full px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 sticky top-3 z-30">
+      <a href="#top" class="flex items-baseline gap-2.5 text-white no-underline">
+        <span class="font-cover text-xl sm:text-2xl tracking-wider">SECTION 3</span>
+        <span class="font-mono-tech text-[11px] uppercase tracking-widest text-[var(--cyan)]">Drop 03</span>
       </a>
-      <nav class="nav-links">
-        <a href="#rack">Rack</a>
-        <a href="#sides">Sides A &amp; B</a>
-        <a href="#gaming">Side C · 2K</a>
-        <a href="#courtside">Courtside</a>
-        <button class="btn btn-accent" id="openStagerBtn" type="button">Whop Link Stager</button>
+      <nav class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs">
+        <a href="#singleLineRack" class="px-3 py-1.5 rounded-full text-[var(--muted)] hover:text-white hover:bg-white/10">Rack</a>
+        <a href="#storeSides" class="px-3 py-1.5 rounded-full text-[var(--muted)] hover:text-white hover:bg-white/10">Sides A &amp; B</a>
+        <a href="#sideCGrid" class="px-3 py-1.5 rounded-full text-[var(--cyan)] hover:bg-white/10">Side C · 2K</a>
+        <a href="#courtside" class="px-3 py-1.5 rounded-full text-[var(--muted)] hover:text-white hover:bg-white/10">Courtside</a>
+        <button id="pulseAudioBtn" type="button" class="btn-press font-mono-tech text-xs px-3.5 py-2 rounded-full border border-[var(--cyan)]/60 text-[var(--cyan)] hover:bg-[var(--cyan)]/10 cursor-pointer">
+          Pulse: OFF
+        </button>
+        <button id="openStagerBtn" type="button" class="btn-press font-mono-tech text-xs px-4 py-2 rounded-full bg-[#ff2e63] text-white font-semibold hover:bg-[#ff4b79] cursor-pointer">
+          Whop Link Stager
+        </button>
+        <button id="topDownloadHtmlBtn" type="button" class="btn-press font-mono-tech text-xs px-3.5 py-2 rounded-full border border-white/30 bg-white/10 text-white font-semibold hover:bg-white/20 cursor-pointer" title="Download ready-to-upload index.html">
+          ⬇ index.html
+        </button>
       </nav>
     </header>
 
-    <main id="top">
-      <section class="hero">
-        <div class="hero-top">
+    <main id="top" class="space-y-8">
+      <!-- Hero + Cover Frame + Single-Line Rack -->
+      <section id="singleLineRack" class="glass-panel rounded-3xl p-5 sm:p-8 space-y-6 relative overflow-hidden">
+        <div class="pointer-events-none absolute -top-24 -left-16 w-72 h-96 rotate-12 opacity-35" style="background: linear-gradient(180deg, rgba(255, 46, 99, 0.45), transparent 78%);"></div>
+        <div class="pointer-events-none absolute -top-20 -right-16 w-72 h-96 -rotate-12 opacity-30" style="background: linear-gradient(180deg, rgba(92, 225, 230, 0.4), transparent 78%);"></div>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 space-y-3">
+            <div class="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#ff7597]">
+              Vice Dusk · 2K Hardwood Backdrop · Drop 03
+            </div>
+            <h1 class="font-cover text-4xl sm:text-6xl text-white leading-[0.98]">
+              Single-Line Rack. 2K Broadcast Edge.
+            </h1>
+            <p class="text-sm sm:text-base text-[var(--muted)] max-w-2xl leading-relaxed">
+              Filter the active garment line, pick a colorway swatch to live-tint the storefront glow, and jump straight into Whop checkout slots or the 4-pack 2K streaming suite.
+            </p>
+
+            <!-- Drop 03 Guesstimate Countdown (June 19, 2027) -->
+            <div class="pt-2 flex flex-wrap items-center gap-3">
+              <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-[var(--line)] bg-black/50 font-mono-tech text-[11px]">
+                <span class="w-2 h-2 rounded-full bg-[var(--cyan)] animate-pulse"></span>
+                <span class="text-[var(--muted)]">EST. GUESSTIMATE:</span>
+                <strong class="text-white tracking-wider">JUNE 19</strong>
+              </div>
+              <div class="flex items-center gap-2 font-mono-tech" aria-label="Countdown to June 19 drop guesstimate">
+                <div class="rounded-xl border border-[var(--line)] bg-black/55 px-3 py-1.5 text-center min-w-[58px]">
+                  <span id="cdDays" class="block font-cover text-xl sm:text-2xl text-white leading-none">--</span>
+                  <span class="text-[9px] uppercase tracking-widest text-[var(--muted)]">Days</span>
+                </div>
+                <div class="rounded-xl border border-[var(--line)] bg-black/55 px-3 py-1.5 text-center min-w-[52px]">
+                  <span id="cdHours" class="block font-cover text-xl sm:text-2xl text-white leading-none">--</span>
+                  <span class="text-[9px] uppercase tracking-widest text-[var(--muted)]">Hrs</span>
+                </div>
+                <div class="rounded-xl border border-[var(--line)] bg-black/55 px-3 py-1.5 text-center min-w-[52px]">
+                  <span id="cdMins" class="block font-cover text-xl sm:text-2xl text-white leading-none">--</span>
+                  <span class="text-[9px] uppercase tracking-widest text-[var(--muted)]">Min</span>
+                </div>
+                <div class="rounded-xl border border-[var(--line)] bg-black/55 px-3 py-1.5 text-center min-w-[52px]">
+                  <span id="cdSecs" class="block font-cover text-xl sm:text-2xl text-[var(--cyan)] leading-none">--</span>
+                  <span class="text-[9px] uppercase tracking-widest text-[var(--muted)]">Sec</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="posterFrame" class="poster-frame lg:col-span-5 rounded-2xl border border-[var(--line)] bg-black/55 p-4 space-y-3">
+            <div class="flex items-center justify-between font-mono-tech text-[10px] uppercase tracking-widest text-[var(--muted)]">
+              <span id="activeWashName" class="text-white">Crimson Vice</span>
+              <span id="activeSlotTag" class="text-[var(--cyan)]">sideA_apparel</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Storefront colorway swatches">
+              <button type="button" data-swatch="crimson" class="swatch-btn btn-press w-8 h-8 rounded-full border-2 border-white cursor-pointer" style="background:#ff2e63;" title="Crimson Vice"></button>
+              <button type="button" data-swatch="cyan" class="swatch-btn btn-press w-8 h-8 rounded-full border border-white/30 cursor-pointer" style="background:#5ce1e6;" title="Sunset Cyan"></button>
+              <button type="button" data-swatch="gold" class="swatch-btn btn-press w-8 h-8 rounded-full border border-white/30 cursor-pointer" style="background:#ffd166;" title="Court Gold"></button>
+              <button type="button" data-swatch="violet" class="swatch-btn btn-press w-8 h-8 rounded-full border border-white/30 cursor-pointer" style="background:#b565ff;" title="Neon Violet"></button>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-white/10 font-mono-tech text-[11px]">
+              <span id="activeRackSummary" class="text-[var(--muted)]">All Pieces · Live Glide</span>
+              <a id="heroWhopCta" data-whop-link="sideA_apparel" href="#courtside" class="btn-press px-3.5 py-1.5 rounded-full bg-[#ff2e63] text-white font-semibold">
+                Open Whop
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Filters + Motion Controls -->
+        <div class="relative z-10 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter single-line rack">
+            <button type="button" data-rack-filter="all" class="rack-filter btn-press font-mono-tech text-xs px-3.5 py-1.5 rounded-full bg-[#ff2e63] text-white cursor-pointer">All</button>
+            <button type="button" data-rack-filter="Shorts" class="rack-filter btn-press font-mono-tech text-xs px-3.5 py-1.5 rounded-full border border-[var(--line)] text-[var(--muted)] hover:text-white cursor-pointer">Shorts</button>
+            <button type="button" data-rack-filter="Shirts" class="rack-filter btn-press font-mono-tech text-xs px-3.5 py-1.5 rounded-full border border-[var(--line)] text-[var(--muted)] hover:text-white cursor-pointer">Shirts</button>
+            <button type="button" data-rack-filter="Pants" class="rack-filter btn-press font-mono-tech text-xs px-3.5 py-1.5 rounded-full border border-[var(--line)] text-[var(--muted)] hover:text-white cursor-pointer">Pants</button>
+            <button type="button" data-rack-filter="Swimsuits" class="rack-filter btn-press font-mono-tech text-xs px-3.5 py-1.5 rounded-full border border-[var(--line)] text-[var(--muted)] hover:text-white cursor-pointer">Swimsuits</button>
+            <button type="button" data-rack-filter="Hoodies" class="rack-filter btn-press font-mono-tech text-xs px-3.5 py-1.5 rounded-full border border-[var(--line)] text-[var(--muted)] hover:text-white cursor-pointer">Hoodies</button>
+          </div>
+          <div class="flex items-center gap-1.5" role="group" aria-label="Rack motion speed">
+            <button type="button" data-motion="calm" class="motion-btn btn-press font-mono-tech text-xs px-3 py-1.5 rounded-full border border-[var(--line)] text-[var(--muted)] hover:text-white cursor-pointer">Calm</button>
+            <button type="button" data-motion="live" class="motion-btn btn-press font-mono-tech text-xs px-3 py-1.5 rounded-full bg-[var(--cyan)]/20 text-[var(--cyan)] border border-[var(--cyan)]/60 cursor-pointer">Live</button>
+            <button type="button" data-motion="hold" class="motion-btn btn-press font-mono-tech text-xs px-3 py-1.5 rounded-full border border-[var(--line)] text-[var(--muted)] hover:text-white cursor-pointer">Hold</button>
+          </div>
+        </div>
+
+        <!-- Single-Line Horizontal Garment Rack -->
+        <div class="relative z-10 rack-viewport">
+          <div id="singleRackTrack" class="rack-track"></div>
+        </div>
+      </section>
+
+      <!-- Secondary Streaming Deck Switcher Bar -->
+      <section class="glass-panel rounded-2xl px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 font-mono-tech text-xs uppercase tracking-wider text-[var(--cyan)]">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#ff2e63] shadow-[0_0_12px_#ff2e63]"></span>
+          <span>Streaming Deck Switcher</span>
+        </div>
+        <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Switch active 2K pack">
+          <button type="button" data-stream-pack="sideC_hud" class="stream-pill btn-press font-mono-tech text-xs px-3.5 py-1.5 rounded-full bg-[var(--cyan)]/20 text-[var(--cyan)] border border-[var(--cyan)]/60 cursor-pointer">Rec HUD</button>
+          <button type="button" data-stream-pack="sideC_stingers" class="stream-pill btn-press font-mono-tech text-xs px-3.5 py-1.5 rounded-full border border-[var(--line)] text-[var(--muted)] hover:text-white cursor-pointer">Walkout Stingers</button>
+          <button type="button" data-stream-pack="sideC_build" class="stream-pill btn-press font-mono-tech text-xs px-3.5 py-1.5 rounded-full border border-[var(--line)] text-[var(--muted)] hover:text-white cursor-pointer">Build Sheet</button>
+          <button type="button" data-stream-pack="sideC_ticker" class="stream-pill btn-press font-mono-tech text-xs px-3.5 py-1.5 rounded-full border border-[var(--line)] text-[var(--muted)] hover:text-white cursor-pointer">Live Ticker</button>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="streamDeckSlot" class="font-mono-tech text-xs text-[var(--muted)]">sideC_hud</span>
+          <a id="streamDeckLaunch" data-whop-link="sideC_hud" href="#courtside" class="btn-press font-mono-tech text-xs px-4 py-2 rounded-full bg-[var(--cyan)] text-[#071216] font-semibold">
+            Launch Pack
+          </a>
+        </div>
+      </section>
+
+      <!-- Three-Sided Storefront Architecture -->
+      <section id="storeSides" class="space-y-8">
+        <!-- Side A: Streetwear Apparel -->
+        <div class="glass-panel rounded-3xl p-5 sm:p-8 space-y-5">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p class="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#ff7597]">Side A · Streetwear Apparel</p>
+              <h2 class="font-cover text-3xl sm:text-4xl text-white mt-0.5">Shorts, Shirts, Pants &amp; Hoodies</h2>
+            </div>
+            <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter Side A apparel">
+              <button type="button" data-apparel-filter="all" class="apparel-filter btn-press font-mono-tech text-xs px-3 py-1.5 rounded-full bg-[#ff2e63] text-white cursor-pointer">All</button>
+              <button type="button" data-apparel-filter="Shorts" class="apparel-filter btn-press font-mono-tech text-xs px-3 py-1.5 rounded-full border border-[var(--line)] text-[var(--muted)] hover:text-white cursor-pointer">Shorts</button>
+              <button type="button" data-apparel-filter="Shirts" class="apparel-filter btn-press font-mono-tech text-xs px-3 py-1.5 rounded-full border border-[var(--line)] text-[var(--muted)] hover:text-white cursor-pointer">Shirts</button>
+              <button type="button" data-apparel-filter="Pants" class="apparel-filter btn-press font-mono-tech text-xs px-3 py-1.5 rounded-full border border-[var(--line)] text-[var(--muted)] hover:text-white cursor-pointer">Pants</button>
+              <button type="button" data-apparel-filter="Hoodies" class="apparel-filter btn-press font-mono-tech text-xs px-3 py-1.5 rounded-full border border-[var(--line)] text-[var(--muted)] hover:text-white cursor-pointer">Hoodies</button>
+            </div>
+          </div>
+          <div id="sideAGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        </div>
+
+        <!-- Side B: Swim & Resort -->
+        <div class="glass-panel rounded-3xl p-5 sm:p-8 space-y-5">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p class="font-mono-tech text-xs uppercase tracking-[0.2em] text-[var(--gold)]">Side B · Swim &amp; Resort</p>
+              <h2 class="font-cover text-3xl sm:text-4xl text-white mt-0.5">Swimsuits &amp; Resort Sets</h2>
+            </div>
+            <a data-whop-link="sideB_swim" href="#courtside" class="btn-press font-mono-tech text-xs px-4 py-2 rounded-full border border-[var(--gold)]/60 text-[var(--gold)] hover:bg-[var(--gold)]/10">
+              Slot: sideB_swim
+            </a>
+          </div>
+          <div id="sideBGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- Side C: 2K Streaming Digital Lineup (Strictly 4 Upgraded Products) -->
+        <div class="glass-panel rounded-3xl p-5 sm:p-8 space-y-5">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p class="font-mono-tech text-xs uppercase tracking-[0.2em] text-[var(--cyan)]">Side C · 2K Streaming Digital Lineup</p>
+              <h2 class="font-cover text-3xl sm:text-4xl text-white mt-0.5">4-Pack Broadcast Suite</h2>
+            </div>
+            <span class="font-mono-tech text-xs text-[var(--muted)]">OBS · Streamlabs · .WEBM · Instant Whop Slots</span>
+          </div>
+          <div id="sideCGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- Courtside Gamer Tag Capture (STRICTLY Email, Phone Number, Gamer Tag ONLY) -->
+      <section id="courtside" class="glass-panel rounded-3xl p-5 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <div class="eyebrow">Vice Dusk · 2K Hardwood Backdrop · Drop 03</div>
-            <h1>GTA 6 Energy Over 2K Court.</h1>
-            <p class="hero-sub">
-              Soft-faded streetwear silhouettes paired with four stream-niched 2K digital packs.
-              Stage Whop checkout URLs locally in your browser, export when ready, and hold restock slots cleanly.
+            <p class="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#ff7597]">Exclusive 2K Group</p>
+            <h2 class="font-cover text-3xl sm:text-5xl text-white mt-0.5">Courtside Gamer Tag</h2>
+            <p class="text-sm text-[var(--muted)] mt-1">
+              Drop your email, phone number, and gamer tag to hold a spot in the private 2K group &amp; Drop 03 restock pings.
             </p>
           </div>
-          <div class="countdown" aria-label="Drop 03 countdown">
-            <div class="cd-box"><span class="cd-num" id="cdDays">--</span><span class="cd-lbl">Days</span></div>
-            <div class="cd-box"><span class="cd-num" id="cdHours">--</span><span class="cd-lbl">Hrs</span></div>
-            <div class="cd-box"><span class="cd-num" id="cdMins">--</span><span class="cd-lbl">Min</span></div>
-          </div>
+          <span id="rosterBadge" class="font-mono-tech text-xs px-3.5 py-1.5 rounded-full border border-[var(--line)] bg-black/40 text-[var(--cyan)]">
+            0 Rostered Locally
+          </span>
         </div>
 
-        <div class="rack-bar" id="rack">
-          <div class="filter-pills" role="group" aria-label="Filter garment rack">
-            <button class="pill active" data-filter="all" type="button">All</button>
-            <button class="pill" data-filter="Shorts" type="button">Shorts</button>
-            <button class="pill" data-filter="Shirts" type="button">Shirts</button>
-            <button class="pill" data-filter="Pants" type="button">Pants</button>
-            <button class="pill" data-filter="Swimsuits" type="button">Swimsuits</button>
-            <button class="pill" data-filter="Hoodies" type="button">Hoodies</button>
-          </div>
-          <div class="motion-pills" role="group" aria-label="Rack motion controls">
-            <button class="pill" data-motion="calm" type="button">Calm</button>
-            <button class="pill active" data-motion="live" type="button">Live</button>
-            <button class="pill" data-motion="hold" type="button">Hold</button>
-          </div>
-        </div>
-
-        <div class="rack-viewport">
-          <div class="rack-track" id="rackTrack"></div>
-        </div>
-        <div class="stream-bar" id="streamSide" aria-label="Secondary Streaming Side">
-          <div class="stream-pill">
-            <span class="stream-dot"></span>
-            <span>Secondary Side · Streaming Deck</span>
-          </div>
-          <div class="stream-tabs" role="tablist">
-            <button class="stream-tab active" data-stream-pack="sideC_hud" type="button">Rec HUD</button>
-            <button class="stream-tab" data-stream-pack="sideC_stingers" type="button">Walkout Stingers</button>
-            <button class="stream-tab" data-stream-pack="sideC_build" type="button">Build Sheet</button>
-            <button class="stream-tab" data-stream-pack="sideC_ticker" type="button">Live Ticker</button>
-          </div>
-          <div style="display:flex; align-items:center; gap:10px;">
-            <span class="slot-badge" id="streamActiveLabel" style="color:var(--accent-2);">sideC_hud</span>
-            <a class="btn btn-accent" data-whop-link="sideC_hud" id="streamLaunchBtn" href="#courtside">Launch Pack</a>
-          </div>
-        </div>
-
-      </section>
-
-      <section class="block" id="sides">
-        <div class="section-head">
-          <h2>Sides A &amp; B · Apparel &amp; Summer/Swim</h2>
-          <p>Waitlist-ready slots until late-summer 2027 restock.</p>
-        </div>
-        <div class="grid-2">
-          <article class="card">
-            <div>
-              <div class="rack-cat">Side A · Core Streetwear</div>
-              <h3>Heavyweight Shorts, Shirts &amp; Pants</h3>
-              <p>Relaxed draping, muted amethyst wash, and tonal embroidery built for daily rotation and tunnel walkouts.</p>
-            </div>
-            <div class="card-footer">
-              <span class="slot-badge" data-slot-label="sideA_apparel">Slot: sideA_apparel</span>
-              <a class="btn btn-accent" data-whop-link="sideA_apparel" href="#courtside">Join Waitlist</a>
-            </div>
-          </article>
-          <article class="card">
-            <div>
-              <div class="rack-cat">Side B · Summer &amp; Swim</div>
-              <h3>Resort Sets &amp; Quick-Dry Swimsuits</h3>
-              <p>Breathable pool-to-court trunks, sheer cover layers, and matching summer sets staged for restock.</p>
-            </div>
-            <div class="card-footer">
-              <span class="slot-badge" data-slot-label="sideB_swim">Slot: sideB_swim</span>
-              <a class="btn btn-accent" data-whop-link="sideB_swim" href="#courtside">Join Waitlist</a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="block" id="gaming">
-        <div class="section-head">
-          <h2>Side C · 2K Streaming Digital Lineup</h2>
-          <p>Four niched digital packs wired to Whop checkout slots.</p>
-        </div>
-        <div class="grid-4">
-          <article class="card">
-            <div>
-              <div class="rack-cat">Overlay · OBS / Streamlabs</div>
-              <h3>Rec HUD Overlay Pack</h3>
-              <p>Clean scoreboard frames, player cards, and low-opacity chat panels for 5v5 Rec broadcasts.</p>
-            </div>
-            <div class="card-footer">
-              <span class="slot-badge">sideC_hud</span>
-              <a class="btn btn-ghost" data-whop-link="sideC_hud" href="#courtside">Get Pack</a>
-            </div>
-          </article>
-          <article class="card">
-            <div>
-              <div class="rack-cat">Transitions · .WEBM</div>
-              <h3>Tunnel Walkout Stingers</h3>
-              <p>Arena-inspired stinger cuts with soft amethyst light leaks for BRB, lineup, and post-game swaps.</p>
-            </div>
-            <div class="card-footer">
-              <span class="slot-badge">sideC_stingers</span>
-              <a class="btn btn-ghost" data-whop-link="sideC_stingers" href="#courtside">Get Pack</a>
-            </div>
-          </article>
-          <article class="card">
-            <div>
-              <div class="rack-cat">Planner · Template</div>
-              <h3>MyCareer Build Sheet</h3>
-              <p>Attribute calculators, badge checkpoints, and cap-breaker trackers formatted for stream overlays.</p>
-            </div>
-            <div class="card-footer">
-              <span class="slot-badge">sideC_build</span>
-              <a class="btn btn-ghost" data-whop-link="sideC_build" href="#courtside">Get Pack</a>
-            </div>
-          </article>
-          <article class="card">
-            <div>
-              <div class="rack-cat">Widgets · Live Ticker</div>
-              <h3>Court Cam / Live Ticker Pack</h3>
-              <p>Bottom-third stat crawlers, streak counters, and tip-off alerts built for live 2K sessions.</p>
-            </div>
-            <div class="card-footer">
-              <span class="slot-badge">sideC_ticker</span>
-              <a class="btn btn-ghost" data-whop-link="sideC_ticker" href="#courtside">Get Pack</a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="block" id="courtside">
-        <div class="card">
+        <form id="courtsideForm" class="grid grid-cols-1 sm:grid-cols-3 gap-4" novalidate>
           <div>
-            <div class="eyebrow">Exclusive 2K Group · No Age Prompt</div>
-            <h2>Courtside Gamer Tag Access</h2>
-            <p>Drop your email, phone number, and gamer tag to hold a spot in the private 2K run &amp; restock alert list.</p>
+            <label for="csEmail" class="block font-mono-tech text-[11px] uppercase tracking-wider text-[var(--muted)] mb-1.5">Email</label>
+            <input id="csEmail" type="email" required placeholder="hooper@section3.gg" class="w-full rounded-xl bg-black/45 border border-[var(--line)] px-4 py-3 text-sm text-white focus:outline-none focus:border-[#ff2e63]" />
           </div>
-          <form id="courtsideForm">
-            <div class="capture-grid">
-              <div class="field">
-                <label for="csEmail">Email</label>
-                <input id="csEmail" type="email" required placeholder="you@example.com" />
-              </div>
-              <div class="field">
-                <label for="csPhone">Phone Number</label>
-                <input id="csPhone" type="tel" required placeholder="(555) 234-5678" />
-              </div>
-              <div class="field">
-                <label for="csTag">Gamer Tag</label>
-                <input id="csTag" type="text" required placeholder="Section3Guard" />
-              </div>
-            </div>
-            <div style="margin-top: 14px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
-              <button class="btn btn-accent" type="submit">Lock Courtside Tag</button>
-              <span class="status-msg" id="csStatus" role="status"></span>
-            </div>
-          </form>
-        </div>
+          <div>
+            <label for="csPhone" class="block font-mono-tech text-[11px] uppercase tracking-wider text-[var(--muted)] mb-1.5">Phone Number</label>
+            <input id="csPhone" type="tel" required placeholder="(555) 234-5678" class="w-full rounded-xl bg-black/45 border border-[var(--line)] px-4 py-3 text-sm text-white focus:outline-none focus:border-[#ff2e63]" />
+          </div>
+          <div>
+            <label for="csTag" class="block font-mono-tech text-[11px] uppercase tracking-wider text-[var(--muted)] mb-1.5">Gamer Tag</label>
+            <input id="csTag" type="text" required placeholder="Section3_2K" class="w-full rounded-xl bg-black/45 border border-[var(--line)] px-4 py-3 text-sm text-white focus:outline-none focus:border-[#ff2e63]" />
+          </div>
+          <div class="sm:col-span-3 flex flex-wrap items-center gap-4 pt-1">
+            <button type="submit" class="btn-press font-mono-tech text-xs uppercase tracking-wider px-6 py-3 rounded-full bg-[#ff2e63] text-white font-semibold hover:bg-[#ff4b79] cursor-pointer">
+              Lock Courtside Tag
+            </button>
+            <span id="csStatus" class="font-mono-tech text-xs text-[var(--cyan)]" role="status"></span>
+          </div>
+        </form>
       </section>
     </main>
 
-    <footer>
-      <span>SECTION 3 · Drop 03 (Static Storefront)</span>
-      <span>Curated by: Dreams Work Solutions</span>
+    <!-- Footer -->
+    <footer class="glass-panel rounded-2xl px-5 py-4 flex flex-wrap items-center justify-between gap-3 font-mono-tech text-xs text-[var(--muted)]">
+      <span>SECTION 3 · Drop 03 · Section3.github.io</span>
+      <span class="text-white font-medium">Curated by: Dreams Work Solutions</span>
     </footer>
   </div>
 
   <!-- Whop Link Stager Drawer -->
-  <div class="drawer-backdrop" id="stagerDrawer" aria-hidden="true">
-    <aside class="drawer" role="dialog" aria-label="Whop Link Stager">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
+  <div id="stagerDrawer" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm justify-end" aria-hidden="true">
+    <aside class="w-full max-w-lg h-full bg-[#14050b] border-l border-[var(--line)] p-6 overflow-y-auto flex flex-col gap-5">
+      <div class="flex items-center justify-between border-b border-[var(--line)] pb-4">
         <div>
-          <div class="eyebrow" style="margin:0;">LocalStorage Config</div>
-          <h3 style="margin:2px 0 0; font-family:'Cormorant Garamond',serif; font-size:1.6rem;">Whop Link Stager</h3>
+          <p class="font-mono-tech text-[11px] uppercase tracking-widest text-[#ff7597]">localStorage + Memory Fallback</p>
+          <h3 class="font-cover text-2xl text-white">Whop Link Stager</h3>
         </div>
-        <button class="btn btn-ghost" id="closeStagerBtn" type="button">Close</button>
+        <button id="closeStagerBtn" type="button" class="btn-press font-mono-tech text-xs px-3.5 py-1.5 rounded-full border border-[var(--line)] text-white hover:bg-white/10 cursor-pointer">
+          Close
+        </button>
       </div>
-      <div id="slotRows"></div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn btn-accent" id="saveSlotsBtn" type="button">Save to localStorage</button>
-        <button class="btn btn-ghost" id="exportSlotsBtn" type="button">Export JSON + JS</button>
+      <div id="slotRows" class="space-y-3"></div>
+      <div class="flex flex-wrap gap-2.5">
+        <button id="saveSlotsBtn" type="button" class="btn-press font-mono-tech text-xs px-4 py-2.5 rounded-full bg-[#ff2e63] text-white font-semibold hover:bg-[#ff4b79] cursor-pointer">
+          Save to localStorage
+        </button>
+        <button id="exportSlotsBtn" type="button" class="btn-press font-mono-tech text-xs px-4 py-2.5 rounded-full border border-[var(--cyan)]/60 text-[var(--cyan)] hover:bg-[var(--cyan)]/10 cursor-pointer">
+          Export JSON + JS
+        </button>
+        <button id="drawerDownloadHtmlBtn" type="button" class="btn-press font-mono-tech text-xs px-4 py-2.5 rounded-full bg-[var(--cyan)] text-[#071216] font-semibold hover:opacity-90 cursor-pointer">
+          ⬇ Download index.html
+        </button>
+        <button id="copyFullHtmlBtn" type="button" class="btn-press font-mono-tech text-xs px-4 py-2.5 rounded-full border border-white/25 text-white hover:bg-white/10 cursor-pointer">
+          Copy Full HTML
+        </button>
       </div>
-      <textarea class="export-box" id="exportBox" readonly placeholder="Click Export JSON + JS to copy baked config..."></textarea>
+      <p id="exportStatusMsg" class="font-mono-tech text-[11px] text-[var(--cyan)] min-h-[16px]" role="status"></p>
+      <textarea id="exportBox" readonly rows="8" class="w-full rounded-xl bg-black/55 border border-[var(--line)] p-3 font-mono-tech text-[11px] text-[#f4e4ea]" placeholder="Click Export JSON + JS or Copy Full HTML to grab baked code..."></textarea>
     </aside>
   </div>
 
-  <script>
+  <script id="section3AppScript">
     (function () {
-      const RACK_ITEMS = [
-        { cat: "Shorts", title: "Court Mesh Short", meta: "Alabaster / Amethyst Trim · Drop 03" },
-        { cat: "Shirts", title: "Boxy Studio Tee", meta: "280 GSM Combed Cotton · Side A" },
-        { cat: "Pants", title: "Pleated Track Trouser", meta: "Relaxed Taper · Side A" },
-        { cat: "Swimsuits", title: "Lido Swim Trunk", meta: "Quick-Dry Fog · Side B" },
-        { cat: "Hoodies", title: "Washed Fleece Hoodie", meta: "Muted Lavender · Restock" },
-        { cat: "Shorts", title: "Tunnel Cargo Short", meta: "Ripstop Slate · Drop 03" },
-        { cat: "Swimsuits", title: "Cabana Boardshort", meta: "UV Finish · Side B" },
-        { cat: "Shirts", title: "Mesh Jersey Tank", meta: "Open Knit · Side A" }
-      ];
+      const STORAGE_KEY = "section3_whop_links_v1";
+      const COURTSIDE_KEY = "section3_courtside_roster_v1";
+      const BAKED_WHOP_LINKS = {}; // BAKED_LINKS_MARKER
 
       const WHOP_SLOTS = [
         { key: "sideA_apparel", label: "Side A — Apparel Waitlist" },
-        { key: "sideB_swim", label: "Side B — Summer / Swim Waitlist" },
+        { key: "sideB_swim", label: "Side B — Swim & Resort Waitlist" },
         { key: "sideC_hud", label: "Side C — Rec HUD Overlay Pack" },
         { key: "sideC_stingers", label: "Side C — Tunnel Walkout Stingers" },
         { key: "sideC_build", label: "Side C — MyCareer Build Sheet" },
         { key: "sideC_ticker", label: "Side C — Court Cam / Live Ticker Pack" }
       ];
 
-      const STORAGE_KEY = "section3_whop_links_v1";
-      const COURTSIDE_KEY = "section3_courtside_v1";
-      let memoryLinks = {};
-      let memoryCourtside = [];
-      let currentFilter = "all";
+      const SIDE_A_ITEMS = [
+        { cat: "Shorts", code: "S3-SH03", name: "Mesh Court Shorts", price: "$68", desc: "Breathable 7-inch hardwood cut with crimson trim." },
+        { cat: "Shirts", code: "S3-TS03", name: "Heavyweight Boxy Tee", price: "$54", desc: "300 GSM garment-dyed cotton for tunnel exits." },
+        { cat: "Pants", code: "S3-PT03", name: "Warm-Up Snap Pants", price: "$112", desc: "Articulated knees with side-seam hardware." },
+        { cat: "Hoodies", code: "S3-HD03", name: "Locker Fleece Hoodie", price: "$128", desc: "Drop-shoulder heavyweight fleece with double hood." }
+      ];
 
+      const SIDE_B_ITEMS = [
+        { cat: "Swimsuits", code: "S3-SW03", name: "Poolside Swim Trunks", price: "$64", desc: "Quick-dry Vice dusk trunks with mesh liner." },
+        { cat: "Resort", code: "S3-RS03", name: "Cabana Camp Set", price: "$118", desc: "Open-collar resort shirt paired with relaxed shorts." },
+        { cat: "Resort", code: "S3-CV03", name: "Sheer Dusk Cover", price: "$76", desc: "Lightweight poolside layer for late-summer nights." }
+      ];
+
+      const SIDE_C_ITEMS = [
+        {
+          key: "sideC_hud",
+          tag: "OBS / STREAMLABS · 1080P & 4K",
+          title: "Rec HUD Overlay Pack",
+          price: "$29",
+          desc: "Broadcast-grade 5v5 Rec & Pro-Am HUD engineered to keep court vision clean while highlighting squad stats.",
+          perks: ["4K/1080p Scorebug & Shot-Clock Frames", "5-Stack Teammate Takeover & Grade Bars", "Low-Opacity Chat & Facecam Borders"]
+        },
+        {
+          key: "sideC_stingers",
+          tag: "ALPHA .WEBM / .MOV · 60FPS",
+          title: "Tunnel Walkout Stingers",
+          price: "$34",
+          desc: "60fps transparent transitions inspired by arena tunnel walkouts and Vice dusk broadcast wipes.",
+          perks: ["3 Arena Walkout & Flashbulb Stingers", "Starting-5 Lineup & BRB Scene Loops", "Pre-keyed .WEBM (OBS Plug-and-Play)"]
+        },
+        {
+          key: "sideC_build",
+          tag: "INTERACTIVE SHEET + OVERLAY CARD",
+          title: "MyCareer Build Sheet",
+          price: "$19",
+          desc: "Plan cap-breakers, badge thresholds, and animation unlocks—plus export a clean build card for chat.",
+          perks: ["Cap-Breaker & Badge Tier Calculator", "Jump-Shot & Dunk Package Unlock Matrix", "PNG/OBS Stream Build Showcase Card"]
+        },
+        {
+          key: "sideC_ticker",
+          tag: "BROWSER SOURCE · LIVE TELEMETRY",
+          title: "Court Cam / Live Ticker Pack",
+          price: "$39",
+          desc: "Customizable lower-third broadcast crawler for live win streaks, open squad spots, and drop alerts.",
+          perks: ["Live Win-Streak & Record Counter", "Scrolling Gamer Tag / Open Run Ticker", "1-Click Colorway Sync (Crimson / Cyan / Gold)"]
+        }
+      ];
+
+      const RACK_PIECES = [
+        { cat: "Shorts", code: "S3-SH03", name: "Mesh Court Shorts", price: "$68", slot: "sideA_apparel" },
+        { cat: "Shirts", code: "S3-TS03", name: "Heavyweight Boxy Tee", price: "$54", slot: "sideA_apparel" },
+        { cat: "Pants", code: "S3-PT03", name: "Warm-Up Snap Pants", price: "$112", slot: "sideA_apparel" },
+        { cat: "Hoodies", code: "S3-HD03", name: "Locker Fleece Hoodie", price: "$128", slot: "sideA_apparel" },
+        { cat: "Swimsuits", code: "S3-SW03", name: "Poolside Swim Trunks", price: "$64", slot: "sideB_swim" },
+        { cat: "Shorts", code: "S3-RS03", name: "Cabana Camp Short", price: "$72", slot: "sideB_swim" }
+      ];
+
+      const SWATCH_THEMES = {
+        crimson: { name: "Crimson Vice", accent: "#ff2e63", glow: "rgba(255, 46, 99, 0.28)" },
+        cyan: { name: "Sunset Cyan", accent: "#5ce1e6", glow: "rgba(92, 225, 230, 0.26)" },
+        gold: { name: "Court Gold", accent: "#ffd166", glow: "rgba(255, 209, 102, 0.26)" },
+        violet: { name: "Neon Violet", accent: "#b565ff", glow: "rgba(181, 101, 255, 0.28)" }
+      };
+
+      let memoryLinks = {};
+      let memoryRoster = [];
+      let rackFilter = "all";
+      let apparelFilter = "all";
+      let rackMotionLabel = "Live Glide";
+      let activeSwatch = "crimson";
+
+      // Safe localStorage helpers with in-memory fallback for sandboxed iframes
       function readStorage(key, fallback) {
         try {
           const raw = window.localStorage.getItem(key);
@@ -858,265 +501,744 @@
 
       function loadLinks() {
         const stored = readStorage(STORAGE_KEY, null);
-        return stored && typeof stored === "object" ? stored : memoryLinks;
+        const active = stored && typeof stored === "object" ? stored : memoryLinks;
+        return Object.assign({}, BAKED_WHOP_LINKS, active);
       }
 
       function escapeHtml(str) {
-        return String(str || "")
+        return String(str == null ? "" : str)
           .replace(/&/g, "&amp;")
           .replace(/</g, "&lt;")
           .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
       }
 
-      function applyLinksToPage() {
+      function applyWhopLinks() {
         const links = loadLinks();
         document.querySelectorAll("[data-whop-link]").forEach((el) => {
           const key = el.getAttribute("data-whop-link");
           const url = (links[key] || "").trim();
           if (url) {
-            el.href = url;
-            el.target = "_blank";
-            el.rel = "noopener noreferrer";
+            el.setAttribute("href", url);
+            el.setAttribute("target", "_blank");
+            el.setAttribute("rel", "noopener noreferrer");
           } else {
-            el.href = "#courtside";
+            el.setAttribute("href", "#courtside");
             el.removeAttribute("target");
+            el.removeAttribute("rel");
           }
         });
       }
 
-      let rackTimer = null;
-      let rackPage = 0;
-      let rackSpeedMs = 4200;
-      let rackPaused = false;
-
-      function getFilteredRackItems() {
-        const filtered = currentFilter === "all"
-          ? RACK_ITEMS
-          : RACK_ITEMS.filter((item) => item.cat === currentFilter);
-        return filtered.length ? filtered : RACK_ITEMS;
-      }
-
-      function renderRack(animate) {
-        const rackTrack = document.getElementById("rackTrack");
-        if (!rackTrack) return;
-
-        const items = getFilteredRackItems();
-        const pageSize = 4;
-        const totalPages = Math.max(1, Math.ceil(items.length / pageSize));
-        rackPage = rackPage % totalPages;
-
-        const slice = [];
-        for (let i = 0; i < pageSize; i++) {
-          slice.push(items[(rackPage * pageSize + i) % items.length]);
-        }
-
-        const applyContent = () => {
-          rackTrack.innerHTML = slice.map((item) => (
-            '<div class="rack-item">' +
-              '<div>' +
-                '<div class="rack-cat">' + escapeHtml(item.cat) + '</div>' +
-                '<h3 class="rack-title">' + escapeHtml(item.title) + '</h3>' +
-              '</div>' +
-              '<div class="rack-meta">' + escapeHtml(item.meta) + '</div>' +
-            '</div>'
-          )).join("");
-          rackTrack.classList.toggle("paused", rackPaused);
-          rackTrack.classList.remove("is-transitioning");
-        };
-
-        if (animate) {
-          rackTrack.classList.add("is-transitioning");
-          window.setTimeout(applyContent, 240);
-        } else {
-          applyContent();
-        }
-      }
-
-      function scheduleRackCycle() {
-        if (rackTimer) window.clearInterval(rackTimer);
-        if (rackPaused) return;
-        rackTimer = window.setInterval(() => {
-          rackPage += 1;
-          renderRack(true);
-        }, rackSpeedMs);
-      }
-
-      function bindRackControls() {
-        document.querySelectorAll("[data-filter]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            document.querySelectorAll("[data-filter]").forEach((b) => b.classList.remove("active"));
-            btn.classList.add("active");
-            currentFilter = btn.getAttribute("data-filter") || "all";
-            rackPage = 0;
-            renderRack(true);
-            scheduleRackCycle();
-          });
-        });
-
-        const rackTrack = document.getElementById("rackTrack");
-        document.querySelectorAll("[data-motion]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            document.querySelectorAll("[data-motion]").forEach((b) => b.classList.remove("active"));
-            btn.classList.add("active");
-            const mode = btn.getAttribute("data-motion");
-            if (mode === "calm") {
-              rackPaused = false;
-              rackSpeedMs = 6800;
-              if (rackTrack) rackTrack.style.setProperty("--float-duration", "7.5s");
-            } else if (mode === "live") {
-              rackPaused = false;
-              rackSpeedMs = 4200;
-              if (rackTrack) rackTrack.style.setProperty("--float-duration", "5.2s");
-            } else if (mode === "hold") {
-              rackPaused = true;
-            }
-            if (rackTrack) rackTrack.classList.toggle("paused", rackPaused);
-            scheduleRackCycle();
-          });
-        });
-      }
-
-      function updateCountdown() {
-        const targetMs = Date.UTC(2027, 7, 20, 18, 0, 0);
-        const diff = Math.max(0, targetMs - Date.now());
-        const d = document.getElementById("cdDays");
-        const h = document.getElementById("cdHours");
-        const m = document.getElementById("cdMins");
-        if (d) d.textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
-        if (h) h.textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
-        if (m) m.textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
-      }
-
-      function renderDrawer() {
-        const slotRows = document.getElementById("slotRows");
-        if (!slotRows) return;
+      function renderStoreSides() {
         const links = loadLinks();
-        slotRows.innerHTML = WHOP_SLOTS.map((slot) => {
-          const val = links[slot.key] || "";
-          const isLive = Boolean(val.trim());
-          return (
-            '<div class="slot-row">' +
-              '<div class="slot-top">' +
-                '<span>' + escapeHtml(slot.label) + '</span>' +
-                '<span class="' + (isLive ? "badge-live" : "badge-staged") + '">' + (isLive ? "Live URL" : "Staged") + '</span>' +
-              '</div>' +
-              '<input type="url" data-slot-input="' + escapeHtml(slot.key) + '" value="' + escapeHtml(val) + '" placeholder="https://whop.com/checkout/..." style="padding:9px 11px; border-radius:10px; border:1px solid var(--hairline); font-family:inherit; font-size:0.84rem;" />' +
-            '</div>'
-          );
-        }).join("");
+
+        // Side A: Streetwear Apparel
+        const sideAGrid = document.getElementById("sideAGrid");
+        if (sideAGrid) {
+          const sideAList = apparelFilter === "all"
+            ? SIDE_A_ITEMS
+            : SIDE_A_ITEMS.filter((item) => item.cat === apparelFilter);
+          const sideAUrl = (links.sideA_apparel || "").trim();
+
+          sideAGrid.innerHTML = sideAList.map((item) => `
+            <article class="glass-card rounded-2xl p-4 flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between font-mono-tech text-[10px] text-[#ff7597]">
+                  <span>${escapeHtml(item.code)} · ${escapeHtml(item.cat)}</span>
+                  <span class="text-white font-semibold">${escapeHtml(item.price)}</span>
+                </div>
+                <h3 class="font-cover text-xl text-white mt-1.5">${escapeHtml(item.name)}</h3>
+                <p class="text-xs text-[var(--muted)] mt-1 leading-relaxed">${escapeHtml(item.desc)}</p>
+              </div>
+              <a href="${escapeHtml(sideAUrl || "#courtside")}" ${sideAUrl ? 'target="_blank" rel="noopener noreferrer"' : ""} class="btn-press text-center font-mono-tech text-xs py-2 rounded-xl ${sideAUrl ? "bg-[#ff2e63] text-white font-semibold" : "border border-[var(--line)] text-white hover:bg-white/10"}">
+                ${sideAUrl ? "Checkout on Whop" : "Join Drop 03 Waitlist"}
+              </a>
+            </article>
+          `).join("");
+        }
+
+        // Side B: Swim & Resort
+        const sideBGrid = document.getElementById("sideBGrid");
+        if (sideBGrid) {
+          const sideBUrl = (links.sideB_swim || "").trim();
+          sideBGrid.innerHTML = SIDE_B_ITEMS.map((item) => `
+            <article class="glass-card rounded-2xl p-4 flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between font-mono-tech text-[10px] text-[var(--gold)]">
+                  <span>${escapeHtml(item.code)} · ${escapeHtml(item.cat)}</span>
+                  <span class="text-white font-semibold">${escapeHtml(item.price)}</span>
+                </div>
+                <h3 class="font-cover text-xl text-white mt-1.5">${escapeHtml(item.name)}</h3>
+                <p class="text-xs text-[var(--muted)] mt-1 leading-relaxed">${escapeHtml(item.desc)}</p>
+              </div>
+              <a href="${escapeHtml(sideBUrl || "#courtside")}" ${sideBUrl ? 'target="_blank" rel="noopener noreferrer"' : ""} class="btn-press text-center font-mono-tech text-xs py-2 rounded-xl ${sideBUrl ? "bg-[var(--gold)] text-[#140a05] font-semibold" : "border border-[var(--gold)]/40 text-[var(--gold)] hover:bg-[var(--gold)]/10"}">
+                ${sideBUrl ? "Checkout on Whop" : "Hold Resort Slot"}
+              </a>
+            </article>
+          `).join("");
+        }
+
+        // Side C: 4 Upgraded 2K Streaming Digital Products
+        const sideCGrid = document.getElementById("sideCGrid");
+        if (sideCGrid) {
+          sideCGrid.innerHTML = SIDE_C_ITEMS.map((item) => {
+            const url = (links[item.key] || "").trim();
+            const perksHtml = (item.perks || []).map((perk) => `
+              <li class="flex items-start gap-1.5 text-[11px] text-[#e8d7de]">
+                <span class="text-[var(--cyan)]">▸</span>
+                <span>${escapeHtml(perk)}</span>
+              </li>
+            `).join("");
+            return `
+              <article class="glass-card rounded-2xl p-4 flex flex-col justify-between gap-4">
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between font-mono-tech text-[10px] text-[var(--cyan)]">
+                    <span>${escapeHtml(item.tag)}</span>
+                    <span class="px-2 py-0.5 rounded-full bg-white/10 text-white font-semibold">${escapeHtml(item.price)}</span>
+                  </div>
+                  <h3 class="font-cover text-xl text-white leading-snug">${escapeHtml(item.title)}</h3>
+                  <p class="text-xs text-[var(--muted)] leading-relaxed">${escapeHtml(item.desc)}</p>
+                  <ul class="space-y-1 pt-2 border-t border-white/10 font-mono-tech">
+                    ${perksHtml}
+                  </ul>
+                </div>
+                <div class="space-y-1.5">
+                  <a href="${escapeHtml(url || "#courtside")}" ${url ? 'target="_blank" rel="noopener noreferrer"' : ""} class="block btn-press text-center font-mono-tech text-xs py-2.5 rounded-xl ${url ? "bg-[var(--cyan)] text-[#071216] font-semibold" : "bg-[#ff2e63]/90 text-white font-semibold hover:bg-[#ff4b79]"}">
+                    ${url ? "Instant Whop Download" : "Unlock Pack · " + escapeHtml(item.price)}
+                  </a>
+                  <div class="text-center font-mono-tech text-[10px] text-[var(--muted)]">
+                    Slot: ${escapeHtml(item.key)}
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join("");
+        }
       }
 
-      function bindDrawer() {
-        const drawer = document.getElementById("stagerDrawer");
-        const openBtn = document.getElementById("openStagerBtn");
-        const closeBtn = document.getElementById("closeStagerBtn");
-        const saveBtn = document.getElementById("saveSlotsBtn");
-        const exportBtn = document.getElementById("exportSlotsBtn");
+      function renderSingleLineRack() {
+        const track = document.getElementById("singleRackTrack");
+        if (!track) return;
+        const links = loadLinks();
+        const filtered = rackFilter === "all"
+          ? RACK_PIECES
+          : RACK_PIECES.filter((item) => item.cat === rackFilter);
+        const list = filtered.length ? filtered : RACK_PIECES;
+        const doubled = list.concat(list);
 
-        if (openBtn && drawer) {
-          openBtn.addEventListener("click", () => {
-            renderDrawer();
-            drawer.classList.add("open");
-            drawer.setAttribute("aria-hidden", "false");
+        track.innerHTML = doubled.map((item) => {
+          const url = (links[item.slot] || "").trim();
+          return `
+            <div class="w-60 shrink-0 rounded-2xl border border-[var(--line)] bg-black/55 px-4 py-3 flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between font-mono-tech text-[10px] text-[var(--cyan)]">
+                <span>${escapeHtml(item.code)} · ${escapeHtml(item.cat)}</span>
+                <span class="text-white font-semibold">${escapeHtml(item.price)}</span>
+              </div>
+              <div class="font-cover text-lg text-white leading-tight">${escapeHtml(item.name)}</div>
+              <div class="flex items-center justify-between font-mono-tech text-[10px] text-[var(--muted)]">
+                <span>${escapeHtml(item.slot)}</span>
+                <a href="${escapeHtml(url || "#courtside")}" ${url ? 'target="_blank" rel="noopener noreferrer"' : ""} class="text-[#ff7597] hover:underline">
+                  ${url ? "Checkout" : "Waitlist"}
+                </a>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        const summary = document.getElementById("activeRackSummary");
+        if (summary) summary.textContent = `${rackFilter === "all" ? "All Pieces" : rackFilter} · ${rackMotionLabel}`;
+      }
+
+      function applySwatchTheme(key) {
+        const theme = SWATCH_THEMES[key] || SWATCH_THEMES.crimson;
+        activeSwatch = key;
+        document.documentElement.style.setProperty("--rose", theme.accent);
+        document.documentElement.style.setProperty("--accent-glow", theme.glow);
+        const nameEl = document.getElementById("activeWashName");
+        if (nameEl) nameEl.textContent = theme.name;
+        document.querySelectorAll(".swatch-btn").forEach((btn) => {
+          const selected = btn.getAttribute("data-swatch") === key;
+          btn.className = selected
+            ? "swatch-btn btn-press w-8 h-8 rounded-full border-2 border-white scale-110 cursor-pointer"
+            : "swatch-btn btn-press w-8 h-8 rounded-full border border-white/30 cursor-pointer";
+        });
+      }
+
+      document.querySelectorAll(".swatch-btn").forEach((btn) => {
+        btn.addEventListener("click", () => applySwatchTheme(btn.getAttribute("data-swatch") || "crimson"));
+      });
+
+      document.querySelectorAll(".rack-filter").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          rackFilter = btn.getAttribute("data-rack-filter") || "all";
+          document.querySelectorAll(".rack-filter").forEach((b) => {
+            b.className = b === btn
+              ? "rack-filter btn-press font-mono-tech text-xs px-3.5 py-1.5 rounded-full bg-[#ff2e63] text-white cursor-pointer"
+              : "rack-filter btn-press font-mono-tech text-xs px-3.5 py-1.5 rounded-full border border-[var(--line)] text-[var(--muted)] hover:text-white cursor-pointer";
           });
-        }
-        if (closeBtn && drawer) {
-          closeBtn.addEventListener("click", () => {
-            drawer.classList.remove("open");
-            drawer.setAttribute("aria-hidden", "true");
+          renderSingleLineRack();
+        });
+      });
+
+      document.querySelectorAll(".motion-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const track = document.getElementById("singleRackTrack");
+          const mode = btn.getAttribute("data-motion") || "live";
+          document.querySelectorAll(".motion-btn").forEach((b) => {
+            b.className = b === btn
+              ? "motion-btn btn-press font-mono-tech text-xs px-3 py-1.5 rounded-full bg-[var(--cyan)]/20 text-[var(--cyan)] border border-[var(--cyan)]/60 cursor-pointer"
+              : "motion-btn btn-press font-mono-tech text-xs px-3 py-1.5 rounded-full border border-[var(--line)] text-[var(--muted)] hover:text-white cursor-pointer";
           });
+          if (!track) return;
+          track.classList.remove("paused");
+          if (mode === "calm") {
+            track.style.setProperty("--rack-speed", "64s");
+            rackMotionLabel = "Calm Glide";
+          } else if (mode === "hold") {
+            track.classList.add("paused");
+            rackMotionLabel = "Hold";
+          } else {
+            track.style.setProperty("--rack-speed", "36s");
+            rackMotionLabel = "Live Glide";
+          }
+          renderSingleLineRack();
+        });
+      });
+
+      // Side A Apparel Category Filter Pills
+      document.querySelectorAll(".apparel-filter").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          apparelFilter = btn.getAttribute("data-apparel-filter") || "all";
+          document.querySelectorAll(".apparel-filter").forEach((b) => {
+            b.className = b === btn
+              ? "apparel-filter btn-press font-mono-tech text-xs px-3 py-1.5 rounded-full bg-[#ff2e63] text-white cursor-pointer"
+              : "apparel-filter btn-press font-mono-tech text-xs px-3 py-1.5 rounded-full border border-[var(--line)] text-[var(--muted)] hover:text-white cursor-pointer";
+          });
+          renderStoreSides();
+        });
+      });
+
+      // Cover-frame subtle 3D tilt & Web Audio Vice sub-bass Pulse toggle
+      const posterFrame = document.getElementById("posterFrame");
+      if (posterFrame) {
+        posterFrame.addEventListener("mousemove", (e) => {
+          const rect = posterFrame.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
+          const y = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
+          posterFrame.style.transform = `perspective(900px) rotateY(${(x * 8).toFixed(2)}deg) rotateX(${(-y * 8).toFixed(2)}deg)`;
+        });
+        posterFrame.addEventListener("mouseleave", () => {
+          posterFrame.style.transform = "perspective(900px) rotateY(0deg) rotateX(0deg)";
+        });
+      }
+
+      let pulseCtx = null;
+      let pulseTimer = null;
+      let pulseActive = false;
+      let pulseEnergy = 0;
+      const pulseWaves = [];
+      const pulseBtn = document.getElementById("pulseAudioBtn");
+      if (pulseBtn) {
+        pulseBtn.addEventListener("click", () => {
+          try {
+            if (!pulseActive) {
+              const AudioCtx = window.AudioContext || window.webkitAudioContext;
+              if (!AudioCtx) return;
+              if (!pulseCtx) pulseCtx = new AudioCtx();
+              if (pulseCtx.state === "suspended") pulseCtx.resume();
+              const triggerSubPulse = () => {
+                if (!pulseActive || !pulseCtx) return;
+                const now = pulseCtx.currentTime;
+
+                // Deep sub-bass thump + upper harmonic punch for intense presence
+                const subOsc = pulseCtx.createOscillator();
+                const punchOsc = pulseCtx.createOscillator();
+                const subGain = pulseCtx.createGain();
+                const punchGain = pulseCtx.createGain();
+
+                subOsc.type = "sine";
+                subOsc.frequency.setValueAtTime(74, now);
+                subOsc.frequency.exponentialRampToValueAtTime(32, now + 0.44);
+
+                punchOsc.type = "triangle";
+                punchOsc.frequency.setValueAtTime(148, now);
+                punchOsc.frequency.exponentialRampToValueAtTime(48, now + 0.18);
+
+                subGain.gain.setValueAtTime(0.001, now);
+                subGain.gain.linearRampToValueAtTime(0.24, now + 0.025);
+                subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+
+                punchGain.gain.setValueAtTime(0.001, now);
+                punchGain.gain.linearRampToValueAtTime(0.11, now + 0.015);
+                punchGain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+
+                subOsc.connect(subGain);
+                punchOsc.connect(punchGain);
+                subGain.connect(pulseCtx.destination);
+                punchGain.connect(pulseCtx.destination);
+
+                subOsc.start(now);
+                punchOsc.start(now);
+                subOsc.stop(now + 0.5);
+                punchOsc.stop(now + 0.24);
+
+                // Spike visual 3D bubble energy & spawn court shockwave
+                pulseEnergy = 1.0;
+                pulseWaves.push({ progress: 0 });
+              };
+              pulseActive = true;
+              pulseBtn.textContent = "Pulse: ON";
+              pulseBtn.classList.add("bg-[var(--cyan)]/20", "shadow-[0_0_22px_rgba(92,225,230,0.6)]", "text-white");
+              triggerSubPulse();
+              pulseTimer = window.setInterval(triggerSubPulse, 860);
+            } else {
+              pulseActive = false;
+              pulseEnergy = 0;
+              pulseBtn.textContent = "Pulse: OFF";
+              pulseBtn.classList.remove("bg-[var(--cyan)]/20", "shadow-[0_0_22px_rgba(92,225,230,0.6)]", "text-white");
+              if (pulseTimer) window.clearInterval(pulseTimer);
+            }
+          } catch (err) {
+            pulseActive = false;
+            pulseEnergy = 0;
+            pulseBtn.textContent = "Pulse: OFF";
+          }
+        });
+      }
+
+      // Secondary Streaming Deck Switcher
+      document.querySelectorAll("[data-stream-pack]").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          const key = pill.getAttribute("data-stream-pack");
+          document.querySelectorAll("[data-stream-pack]").forEach((p) => {
+            p.className = p === pill
+              ? "stream-pill btn-press font-mono-tech text-xs px-3.5 py-1.5 rounded-full bg-[var(--cyan)]/20 text-[var(--cyan)] border border-[var(--cyan)]/60 cursor-pointer"
+              : "stream-pill btn-press font-mono-tech text-xs px-3.5 py-1.5 rounded-full border border-[var(--line)] text-[var(--muted)] hover:text-white cursor-pointer";
+          });
+          document.getElementById("streamDeckSlot").textContent = key;
+          const launch = document.getElementById("streamDeckLaunch");
+          launch.setAttribute("data-whop-link", key);
+          applyWhopLinks();
+        });
+      });
+
+      // Whop Link Stager Drawer
+      const drawer = document.getElementById("stagerDrawer");
+      function openDrawer() {
+        const links = loadLinks();
+        const slotRows = document.getElementById("slotRows");
+        if (slotRows) {
+          slotRows.innerHTML = WHOP_SLOTS.map((slot) => {
+            const val = (links[slot.key] || "").trim();
+            return `
+              <div class="rounded-2xl border border-[var(--line)] bg-black/45 p-3.5 space-y-2">
+                <div class="flex items-center justify-between gap-2 font-mono-tech text-xs">
+                  <span class="text-white font-medium">${escapeHtml(slot.label)}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] ${val ? "bg-[var(--cyan)]/20 text-[var(--cyan)]" : "bg-white/10 text-[var(--muted)]"}">
+                    ${val ? "LIVE URL" : "STAGED"}
+                  </span>
+                </div>
+                <input
+                  type="url"
+                  data-whop-input="${escapeHtml(slot.key)}"
+                  value="${escapeHtml(val)}"
+                  placeholder="https://whop.com/checkout/..."
+                  class="w-full rounded-xl bg-black/60 border border-[var(--line)] px-3 py-2 font-mono-tech text-xs text-white focus:outline-none focus:border-[var(--cyan)]"
+                />
+              </div>
+            `;
+          }).join("");
         }
         if (drawer) {
-          drawer.addEventListener("click", (e) => {
-            if (e.target === drawer) {
-              drawer.classList.remove("open");
-              drawer.setAttribute("aria-hidden", "true");
-            }
-          });
-        }
-        if (saveBtn) {
-          saveBtn.addEventListener("click", () => {
-            const next = {};
-            document.querySelectorAll("[data-slot-input]").forEach((input) => {
-              next[input.getAttribute("data-slot-input")] = input.value.trim();
-            });
-            memoryLinks = next;
-            writeStorage(STORAGE_KEY, next);
-            applyLinksToPage();
-            renderDrawer();
-          });
-        }
-        if (exportBtn) {
-          exportBtn.addEventListener("click", () => {
-            const links = loadLinks();
-            const exportBox = document.getElementById("exportBox");
-            if (exportBox) {
-              exportBox.value =
-                "const SECTION3_WHOP_LINKS = " + JSON.stringify(links, null, 2) + ";
-" +
-                "localStorage.setItem('section3_whop_links_v1', JSON.stringify(SECTION3_WHOP_LINKS));";
-            }
-          });
+          drawer.classList.remove("hidden");
+          drawer.classList.add("flex");
+          drawer.setAttribute("aria-hidden", "false");
         }
       }
 
-      function bindCourtsideForm() {
-        const form = document.getElementById("courtsideForm");
-        if (!form) return;
-        form.addEventListener("submit", (e) => {
-          e.preventDefault();
-          const entry = {
-            email: (document.getElementById("csEmail")?.value || "").trim(),
-            phone: (document.getElementById("csPhone")?.value || "").trim(),
-            gamerTag: (document.getElementById("csTag")?.value || "").trim(),
-            savedAt: new Date().toISOString()
-          };
-          const existing = readStorage(COURTSIDE_KEY, memoryCourtside);
-          const list = Array.isArray(existing) ? existing.slice() : [];
-          list.push(entry);
-          memoryCourtside = list;
-          writeStorage(COURTSIDE_KEY, list);
-          const status = document.getElementById("csStatus");
-          if (status) status.textContent = "Saved " + entry.gamerTag + " locally for Courtside 2K alerts.";
-          form.reset();
+      function closeDrawer() {
+        drawer.classList.add("hidden");
+        drawer.classList.remove("flex");
+        drawer.setAttribute("aria-hidden", "true");
+      }
+
+      document.getElementById("openStagerBtn").addEventListener("click", openDrawer);
+      document.getElementById("closeStagerBtn").addEventListener("click", closeDrawer);
+      drawer.addEventListener("click", (e) => { if (e.target === drawer) closeDrawer(); });
+
+      document.getElementById("saveSlotsBtn").addEventListener("click", () => {
+        const next = {};
+        document.querySelectorAll("[data-whop-input]").forEach((inp) => {
+          next[inp.getAttribute("data-whop-input")] = inp.value.trim();
+        });
+        memoryLinks = next;
+        writeStorage(STORAGE_KEY, next);
+        applyWhopLinks();
+        renderStoreSides();
+        renderSingleLineRack();
+        openDrawer();
+      });
+
+      document.getElementById("exportSlotsBtn").addEventListener("click", () => {
+        const links = loadLinks();
+        document.getElementById("exportBox").value =
+          "const SECTION3_WHOP_LINKS = " + JSON.stringify(links, null, 2) + ";\n" +
+          "localStorage.setItem('section3_whop_links_v1', JSON.stringify(SECTION3_WHOP_LINKS));";
+      });
+
+      // Clean single-file HTML serializer & 1-click index.html downloader (bakes any staged Whop URLs in)
+      function buildCleanIndexHtml() {
+        const clone = document.documentElement.cloneNode(true);
+        clone.querySelectorAll("head style").forEach((styleEl) => {
+          if (styleEl.id !== "section3CoreStyles") styleEl.remove();
+        });
+        ["singleRackTrack", "sideAGrid", "sideBGrid", "sideCGrid", "slotRows"].forEach((id) => {
+          const el = clone.querySelector("#" + id);
+          if (el) el.innerHTML = "";
+        });
+        const clonedDrawer = clone.querySelector("#stagerDrawer");
+        if (clonedDrawer) {
+          clonedDrawer.className = "fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm justify-end";
+          clonedDrawer.setAttribute("aria-hidden", "true");
+        }
+        const clonedPulse = clone.querySelector("#pulseAudioBtn");
+        if (clonedPulse) {
+          clonedPulse.textContent = "Pulse: OFF";
+          clonedPulse.className = "btn-press font-mono-tech text-xs px-3.5 py-2 rounded-full border border-[var(--cyan)]/60 text-[var(--cyan)] hover:bg-[var(--cyan)]/10 cursor-pointer";
+        }
+        const scriptEl = clone.querySelector("#section3AppScript");
+        if (scriptEl) {
+          const baked = JSON.stringify(loadLinks());
+          scriptEl.textContent = scriptEl.textContent.replace(
+            /const BAKED_WHOP_LINKS = .*?; \/\/ BAKED_LINKS_MARKER/,
+            "const BAKED_WHOP_LINKS = " + baked + "; // BAKED_LINKS_MARKER"
+          );
+        }
+        return "<!DOCTYPE html>\n" + clone.outerHTML;
+      }
+
+      function setExportStatus(msg) {
+        const el = document.getElementById("exportStatusMsg");
+        if (el) el.textContent = msg;
+      }
+
+      function triggerHtmlDownload() {
+        const htmlSource = buildCleanIndexHtml();
+        const exportBox = document.getElementById("exportBox");
+        if (exportBox) exportBox.value = htmlSource;
+        try {
+          const blob = new Blob([htmlSource], { type: "text/html;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "index.html";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+          setExportStatus("Downloading index.html (full source also placed in box below).");
+        } catch (err) {
+          openDrawer();
+          setExportStatus("Preview blocked direct file save — click Copy Full HTML to paste into index.html.");
+        }
+      }
+
+      const topDlBtn = document.getElementById("topDownloadHtmlBtn");
+      if (topDlBtn) {
+        if (/github\.io$/i.test(window.location.hostname || "")) {
+          topDlBtn.classList.add("hidden");
+        }
+        topDlBtn.addEventListener("click", triggerHtmlDownload);
+      }
+
+      const drawerDlBtn = document.getElementById("drawerDownloadHtmlBtn");
+      if (drawerDlBtn) drawerDlBtn.addEventListener("click", triggerHtmlDownload);
+
+      const copyFullHtmlBtn = document.getElementById("copyFullHtmlBtn");
+      if (copyFullHtmlBtn) {
+        copyFullHtmlBtn.addEventListener("click", () => {
+          const htmlSource = buildCleanIndexHtml();
+          const exportBox = document.getElementById("exportBox");
+          if (exportBox) {
+            exportBox.value = htmlSource;
+            exportBox.focus();
+            exportBox.select();
+            try {
+              document.execCommand("copy");
+              setExportStatus("Copied full index.html to clipboard!");
+            } catch (err) {
+              setExportStatus("Full HTML loaded below — press Ctrl+C to copy.");
+            }
+          }
         });
       }
 
-      function bindStreamDeck() {
-        const label = document.getElementById("streamActiveLabel");
-        const launch = document.getElementById("streamLaunchBtn");
-        document.querySelectorAll("[data-stream-pack]").forEach((tab) => {
-          tab.addEventListener("click", () => {
-            document.querySelectorAll("[data-stream-pack]").forEach((t) => t.classList.remove("active"));
-            tab.classList.add("active");
-            const key = tab.getAttribute("data-stream-pack") || "sideC_hud";
-            if (label) label.textContent = key;
-            if (launch) {
-              launch.setAttribute("data-whop-link", key);
-              applyLinksToPage();
-            }
-          });
+      // Courtside Gamer Tag Roster (Email, Phone Number, Gamer Tag ONLY)
+      const rosterBadge = document.getElementById("rosterBadge");
+      function updateRosterBadge() {
+        const list = readStorage(COURTSIDE_KEY, memoryRoster);
+        const count = Array.isArray(list) ? list.length : 0;
+        rosterBadge.textContent = `${count} Rostered Locally`;
+      }
+
+      document.getElementById("courtsideForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = document.getElementById("csEmail").value.trim();
+        const phone = document.getElementById("csPhone").value.trim();
+        const gamerTag = document.getElementById("csTag").value.trim();
+        const status = document.getElementById("csStatus");
+
+        if (!email || !phone || !gamerTag) {
+          status.textContent = "Enter email, phone number, and gamer tag.";
+          return;
+        }
+
+        const existing = readStorage(COURTSIDE_KEY, memoryRoster);
+        const next = (Array.isArray(existing) ? existing.slice() : []).concat({
+          email,
+          phone,
+          gamerTag,
+          savedAt: new Date().toISOString()
         });
+        memoryRoster = next;
+        writeStorage(COURTSIDE_KEY, next);
+        updateRosterBadge();
+        status.textContent = `Locked ${gamerTag} for exclusive 2K group alerts.`;
+        e.target.reset();
+      });
+
+      // Full-Bleed Vice Crimson × 2K Hardwood Perspective Canvas + 3D Pulse Bubbles
+      const courtCanvas = document.getElementById("courtCanvas");
+      const courtCtx = courtCanvas ? courtCanvas.getContext("2d") : null;
+      const bubbles3D = Array.from({ length: 38 }, (_, i) => {
+        const depth = 0.35 + ((i * 19) % 100) / 95; // 0.35 (far) to ~1.4 (foreground)
+        return {
+          x: (i * 131) % 1600,
+          y: (i * 83) % 1000,
+          z: depth,
+          baseR: 5 + depth * 13 + (i % 4) * 2.5,
+          speed: (0.28 + (i % 5) * 0.14) * depth,
+          wobblePhase: i * 0.9,
+          wobbleAmp: 0.4 + depth * 0.9,
+          tone: i % 3 === 0 ? "cyan" : i % 5 === 0 ? "gold" : "accent"
+        };
+      }).sort((a, b) => a.z - b.z);
+
+      function hexToRgb(hex) {
+        const clean = (hex || "#ff2e63").replace("#", "");
+        const num = parseInt(clean.length === 3 ? clean.split("").map((c) => c + c).join("") : clean, 16);
+        return {
+          r: (num >> 16) & 255,
+          g: (num >> 8) & 255,
+          b: num & 255
+        };
       }
 
-      function init() {
-        renderRack(false);
-        scheduleRackCycle();
-        bindRackControls();
-        updateCountdown();
-        setInterval(updateCountdown, 60000);
-        bindDrawer();
-        bindStreamDeck();
-        bindCourtsideForm();
-        applyLinksToPage();
+      let scrollParallax = 0;
+      window.addEventListener("scroll", () => {
+        scrollParallax = Math.min(120, window.scrollY * 0.18);
+      }, { passive: true });
+
+      function resizeCourtCanvas() {
+        if (!courtCanvas || !courtCtx) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        courtCanvas.width = Math.max(1, Math.floor(window.innerWidth * dpr));
+        courtCanvas.height = Math.max(1, Math.floor(window.innerHeight * dpr));
+        courtCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
 
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", init);
-      } else {
-        init();
+      function renderCourtScene(timeMs) {
+        if (!courtCanvas || !courtCtx) return;
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const horizonY = h * 0.44 - scrollParallax * 0.35;
+
+        // Smooth decay for intense beat-driven 3D pulse energy
+        pulseEnergy *= 0.91;
+        const liveBoost = pulseActive ? 0.25 + pulseEnergy * 0.95 : 0;
+        const swatchHex = (SWATCH_THEMES[activeSwatch] || SWATCH_THEMES.crimson).accent;
+        const accentRgb = hexToRgb(swatchHex);
+
+        // Vice crimson dusk sky (flashes deeper neon glow on pulse hit)
+        const sky = courtCtx.createLinearGradient(0, 0, 0, horizonY + 80);
+        sky.addColorStop(0, "#090205");
+        sky.addColorStop(0.45, pulseActive ? `rgb(${Math.min(255, 73 + Math.round(pulseEnergy * 55))}, 8, 32)` : "#49081b");
+        sky.addColorStop(0.85, "#c9184a");
+        sky.addColorStop(1, "#ff758f");
+        courtCtx.fillStyle = sky;
+        courtCtx.fillRect(0, 0, w, h);
+
+        // Glowing Vice sun (throbs with bass pulse)
+        const sunR = Math.min(w, h) * (0.16 + pulseEnergy * 0.024);
+        const sunGrad = courtCtx.createLinearGradient(0, horizonY - sunR * 1.4, 0, horizonY + 20);
+        sunGrad.addColorStop(0, "#ffe5ec");
+        sunGrad.addColorStop(0.5, swatchHex);
+        sunGrad.addColorStop(1, "#5ce1e6");
+        courtCtx.fillStyle = sunGrad;
+        courtCtx.beginPath();
+        courtCtx.arc(w * 0.5, horizonY - 12, sunR, 0, Math.PI * 2);
+        courtCtx.fill();
+
+        // Horizon silhouette skyline
+        courtCtx.fillStyle = "#12040a";
+        for (let i = 0; i < 26; i++) {
+          const bw = w / 26;
+          const bh = 18 + ((i * 37) % 72);
+          courtCtx.fillRect(i * bw, horizonY - bh, bw - 2, bh + 4);
+        }
+
+        // 2K Hardwood Perspective Court
+        const courtGrad = courtCtx.createLinearGradient(0, horizonY, 0, h);
+        courtGrad.addColorStop(0, "#2b0913");
+        courtGrad.addColorStop(0.4, "#17050b");
+        courtGrad.addColorStop(1, "#070204");
+        courtCtx.fillStyle = courtGrad;
+        courtCtx.fillRect(0, horizonY, w, h - horizonY);
+
+        // Hardwood plank perspective lines
+        const vanishX = w * 0.5;
+        const plankShift = ((timeMs * (0.03 + liveBoost * 0.035)) % 1) * 40;
+        courtCtx.strokeStyle = `rgba(255, 196, 175, ${0.11 + pulseEnergy * 0.14})`;
+        courtCtx.lineWidth = 1;
+        for (let i = -14; i <= 14; i++) {
+          courtCtx.beginPath();
+          courtCtx.moveTo(vanishX + i * 24, horizonY);
+          courtCtx.lineTo(vanishX + i * 115, h);
+          courtCtx.stroke();
+        }
+
+        // Glowing 2K court lines
+        courtCtx.strokeStyle = `rgba(92, 225, 230, ${0.34 + pulseEnergy * 0.36})`;
+        courtCtx.lineWidth = 1.6 + pulseEnergy * 1.1;
+        for (let row = 0; row < 6; row++) {
+          const t = ((row + plankShift / 40) % 6) / 6;
+          const y = horizonY + Math.pow(t, 1.75) * (h - horizonY);
+          courtCtx.beginPath();
+          courtCtx.moveTo(0, y);
+          courtCtx.lineTo(w, y);
+          courtCtx.stroke();
+        }
+
+        // Expanding 3D perspective bass shockwave rings on Pulse beats
+        for (let idx = pulseWaves.length - 1; idx >= 0; idx--) {
+          const wave = pulseWaves[idx];
+          wave.progress += 0.026;
+          if (wave.progress >= 1) {
+            pulseWaves.splice(idx, 1);
+            continue;
+          }
+          const alpha = (1 - wave.progress) * 0.65;
+          const rx = wave.progress * w * 0.62;
+          const ry = wave.progress * (h - horizonY) * 0.42;
+          courtCtx.save();
+          courtCtx.strokeStyle = `rgba(92, 225, 230, ${alpha.toFixed(3)})`;
+          courtCtx.lineWidth = 2.6 * (1 - wave.progress * 0.6);
+          courtCtx.beginPath();
+          courtCtx.ellipse(w * 0.5, horizonY + ry * 0.55, rx, Math.max(8, ry * 0.48), 0, 0, Math.PI * 2);
+          courtCtx.stroke();
+          courtCtx.restore();
+        }
+
+        // Volumetric 3D Glass & Neon Spheres (intense expansion + rim light on Pulse)
+        bubbles3D.forEach((b) => {
+          const speedMult = pulseActive ? 1.85 + pulseEnergy * 3.4 : 1;
+          b.y -= b.speed * speedMult;
+          b.x += Math.sin(timeMs * 0.0018 + b.wobblePhase) * b.wobbleAmp * (1 + liveBoost * 1.4);
+
+          if (b.y < -60) {
+            b.y = h + 50;
+            b.x = (b.x + 211) % Math.max(1, w);
+          }
+
+          const bx = ((b.x % Math.max(1, w)) + Math.max(1, w)) % Math.max(1, w);
+          const by = b.y - scrollParallax * (0.15 * b.z);
+          const beatScale = 1 + liveBoost * (0.28 + b.z * 0.24);
+          const r = b.baseR * beatScale;
+
+          const rgb = b.tone === "cyan"
+            ? { r: 92, g: 225, b: 230 }
+            : b.tone === "gold"
+              ? { r: 255, g: 209, b: 102 }
+              : accentRgb;
+
+          const alphaCore = Math.min(0.95, (0.34 + b.z * 0.26) + liveBoost * 0.32);
+
+          // Outer intense 3D bloom aura
+          const haloR = r * (pulseActive ? 2.15 + pulseEnergy * 0.7 : 1.45);
+          const halo = courtCtx.createRadialGradient(bx, by, r * 0.35, bx, by, haloR);
+          halo.addColorStop(0, `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${(alphaCore * (pulseActive ? 0.52 : 0.22)).toFixed(3)})`);
+          halo.addColorStop(1, `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0)`);
+          courtCtx.fillStyle = halo;
+          courtCtx.beginPath();
+          courtCtx.arc(bx, by, haloR, 0, Math.PI * 2);
+          courtCtx.fill();
+
+          // Main 3D sphere body with off-center light source, dark depth core & bright fresnel rim
+          const hlX = bx - r * 0.34;
+          const hlY = by - r * 0.36;
+          const sphereGrad = courtCtx.createRadialGradient(hlX, hlY, r * 0.06, bx, by, r);
+          sphereGrad.addColorStop(0, `rgba(255, 255, 255, ${Math.min(1, 0.88 + pulseEnergy * 0.12)})`);
+          sphereGrad.addColorStop(0.22, `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${(alphaCore * 0.92).toFixed(3)})`);
+          sphereGrad.addColorStop(0.62, `rgba(${Math.round(rgb.r * 0.45)}, ${Math.round(rgb.g * 0.35)}, ${Math.round(rgb.b * 0.55)}, ${(alphaCore * 0.55).toFixed(3)})`);
+          sphereGrad.addColorStop(0.86, `rgba(10, 2, 8, ${(alphaCore * 0.68).toFixed(3)})`);
+          sphereGrad.addColorStop(1, `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${Math.min(1, alphaCore * 1.1).toFixed(3)})`);
+
+          courtCtx.fillStyle = sphereGrad;
+          courtCtx.beginPath();
+          courtCtx.arc(bx, by, r, 0, Math.PI * 2);
+          courtCtx.fill();
+
+          // Crisp 3D fresnel rim stroke + secondary bottom bounce reflection
+          courtCtx.strokeStyle = `rgba(255, 255, 255, ${(0.22 + liveBoost * 0.42).toFixed(3)})`;
+          courtCtx.lineWidth = Math.max(0.8, r * 0.065);
+          courtCtx.stroke();
+
+          // Glossy specular crescent glint on upper-left curvature
+          courtCtx.fillStyle = `rgba(255, 255, 255, ${(0.55 + pulseEnergy * 0.35).toFixed(3)})`;
+          courtCtx.beginPath();
+          courtCtx.ellipse(bx - r * 0.32, by - r * 0.34, r * 0.22, r * 0.11, -Math.PI / 4, 0, Math.PI * 2);
+          courtCtx.fill();
+        });
+
+        window.requestAnimationFrame(renderCourtScene);
       }
+
+      resizeCourtCanvas();
+      window.addEventListener("resize", () => {
+        resizeCourtCanvas();
+      }, { passive: true });
+
+      // Live Countdown to June 19, 2027 Guesstimate (Month 5 = June)
+      const DROP_TARGET_MS = Date.UTC(2027, 5, 19, 18, 0, 0);
+      function updateDropCountdown() {
+        const diff = Math.max(0, DROP_TARGET_MS - Date.now());
+        const days = Math.floor(diff / 86400000);
+        const hours = Math.floor((diff % 86400000) / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+
+        const dEl = document.getElementById("cdDays");
+        const hEl = document.getElementById("cdHours");
+        const mEl = document.getElementById("cdMins");
+        const sEl = document.getElementById("cdSecs");
+
+        if (dEl) dEl.textContent = String(days).padStart(2, "0");
+        if (hEl) hEl.textContent = String(hours).padStart(2, "0");
+        if (mEl) mEl.textContent = String(mins).padStart(2, "0");
+        if (sEl) sEl.textContent = String(secs).padStart(2, "0");
+      }
+
+      updateDropCountdown();
+      window.setInterval(updateDropCountdown, 1000);
+
+      renderStoreSides();
+      renderSingleLineRack();
+      applyWhopLinks();
+      applySwatchTheme(activeSwatch);
+      updateRosterBadge();
+      window.requestAnimationFrame(renderCourtScene);
     })();
   </script>
 </body>
