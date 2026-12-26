@@ -707,187 +707,246 @@
   </div>
 
   <script>
-    const RACK_ITEMS = [
-      { cat: "Shorts", title: "Court Mesh Short", meta: "Alabaster / Amethyst Trim · Drop 03" },
-      { cat: "Shirts", title: "Boxy Studio Tee", meta: "280 GSM Combed Cotton · Side A" },
-      { cat: "Pants", title: "Pleated Track Trouser", meta: "Relaxed Taper · Side A" },
-      { cat: "Swimsuits", title: "Lido Swim Trunk", meta: "Quick-Dry Fog · Side B" },
-      { cat: "Hoodies", title: "Washed Fleece Hoodie", meta: "Muted Lavender · Restock" },
-      { cat: "Shorts", title: "Tunnel Cargo Short", meta: "Ripstop Slate · Drop 03" },
-      { cat: "Swimsuits", title: "Cabana Boardshort", meta: "UV Finish · Side B" },
-      { cat: "Shirts", title: "Mesh Jersey Tank", meta: "Open Knit · Side A" }
-    ];
+    (function () {
+      const RACK_ITEMS = [
+        { cat: "Shorts", title: "Court Mesh Short", meta: "Alabaster / Amethyst Trim · Drop 03" },
+        { cat: "Shirts", title: "Boxy Studio Tee", meta: "280 GSM Combed Cotton · Side A" },
+        { cat: "Pants", title: "Pleated Track Trouser", meta: "Relaxed Taper · Side A" },
+        { cat: "Swimsuits", title: "Lido Swim Trunk", meta: "Quick-Dry Fog · Side B" },
+        { cat: "Hoodies", title: "Washed Fleece Hoodie", meta: "Muted Lavender · Restock" },
+        { cat: "Shorts", title: "Tunnel Cargo Short", meta: "Ripstop Slate · Drop 03" },
+        { cat: "Swimsuits", title: "Cabana Boardshort", meta: "UV Finish · Side B" },
+        { cat: "Shirts", title: "Mesh Jersey Tank", meta: "Open Knit · Side A" }
+      ];
 
-    const WHOP_SLOTS = [
-      { key: "sideA_apparel", label: "Side A — Apparel Waitlist" },
-      { key: "sideB_swim", label: "Side B — Summer / Swim Waitlist" },
-      { key: "sideC_hud", label: "Side C — Rec HUD Overlay Pack" },
-      { key: "sideC_stingers", label: "Side C — Tunnel Walkout Stingers" },
-      { key: "sideC_build", label: "Side C — MyCareer Build Sheet" },
-      { key: "sideC_ticker", label: "Side C — Court Cam / Live Ticker Pack" }
-    ];
+      const WHOP_SLOTS = [
+        { key: "sideA_apparel", label: "Side A — Apparel Waitlist" },
+        { key: "sideB_swim", label: "Side B — Summer / Swim Waitlist" },
+        { key: "sideC_hud", label: "Side C — Rec HUD Overlay Pack" },
+        { key: "sideC_stingers", label: "Side C — Tunnel Walkout Stingers" },
+        { key: "sideC_build", label: "Side C — MyCareer Build Sheet" },
+        { key: "sideC_ticker", label: "Side C — Court Cam / Live Ticker Pack" }
+      ];
 
-    const STORAGE_KEY = "section3_whop_links_v1";
-    const COURTSIDE_KEY = "section3_courtside_v1";
+      const STORAGE_KEY = "section3_whop_links_v1";
+      const COURTSIDE_KEY = "section3_courtside_v1";
+      let memoryLinks = {};
+      let memoryCourtside = [];
+      let currentFilter = "all";
 
-    function loadLinks() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
-      } catch {
-        return {};
-      }
-    }
-
-    function applyLinksToPage() {
-      const links = loadLinks();
-      document.querySelectorAll("[data-whop-link]").forEach((el) => {
-        const key = el.getAttribute("data-whop-link");
-        const url = (links[key] || "").trim();
-        if (url) {
-          el.href = url;
-          el.target = "_blank";
-          el.rel = "noopener noreferrer";
-        } else {
-          el.href = "#courtside";
-          el.removeAttribute("target");
+      function readStorage(key, fallback) {
+        try {
+          const raw = window.localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (err) {
+          return fallback;
         }
-      });
-    }
-
-    // Rack rendering
-    let currentFilter = "all";
-    const rackTrack = document.getElementById("rackTrack");
-
-    function renderRack() {
-      const list = currentFilter === "all"
-        ? RACK_ITEMS
-        : RACK_ITEMS.filter((i) => i.cat === currentFilter);
-      const doubled = [...list, ...list];
-      rackTrack.innerHTML = doubled.map((item) => `
-        <div class="rack-item">
-          <div>
-            <div class="rack-cat">${item.cat}</div>
-            <h3 class="rack-title">${item.title}</h3>
-          </div>
-          <div class="rack-meta">${item.meta}</div>
-        </div>
-      `).join("");
-    }
-
-    document.querySelectorAll("[data-filter]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("[data-filter]").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentFilter = btn.dataset.filter;
-        renderRack();
-      });
-    });
-
-    document.querySelectorAll("[data-motion]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("[data-motion]").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        const mode = btn.dataset.motion;
-        rackTrack.classList.remove("paused");
-        if (mode === "calm") rackTrack.style.setProperty("--rack-duration", "62s");
-        if (mode === "live") rackTrack.style.setProperty("--rack-duration", "32s");
-        if (mode === "hold") rackTrack.classList.add("paused");
-      });
-    });
-
-    // Countdown to late-summer 2027 guesstimate (Aug 20, 2027)
-    const targetDate = new Date("2027-08-20T18:00:00Z").getTime();
-    function updateCountdown() {
-      const diff = Math.max(0, targetDate - Date.now());
-      document.getElementById("cdDays").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
-      document.getElementById("cdHours").textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
-      document.getElementById("cdMins").textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
-    }
-    updateCountdown();
-    setInterval(updateCountdown, 60000);
-
-    // Drawer logic
-    const drawer = document.getElementById("stagerDrawer");
-    const slotRows = document.getElementById("slotRows");
-
-    function renderDrawer() {
-      const links = loadLinks();
-      slotRows.innerHTML = WHOP_SLOTS.map((slot) => {
-        const val = links[slot.key] || "";
-        const isLive = Boolean(val.trim());
-        return `
-          <div class="slot-row">
-            <div class="slot-top">
-              <span>${slot.label}</span>
-              <span class="${isLive ? "badge-live" : "badge-staged"}">${isLive ? "Live URL" : "Staged"}</span>
-            </div>
-            <input
-              type="url"
-              data-slot-input="${slot.key}"
-              value="${val.replace(/"/g, "&quot;")}"
-              placeholder="https://whop.com/checkout/..."
-              style="padding:9px 11px; border-radius:10px; border:1px solid var(--hairline); font-family:inherit; font-size:0.84rem;"
-            />
-          </div>
-        `;
-      }).join("");
-    }
-
-    document.getElementById("openStagerBtn").addEventListener("click", () => {
-      renderDrawer();
-      drawer.classList.add("open");
-      drawer.setAttribute("aria-hidden", "false");
-    });
-
-    document.getElementById("closeStagerBtn").addEventListener("click", () => {
-      drawer.classList.remove("open");
-      drawer.setAttribute("aria-hidden", "true");
-    });
-
-    drawer.addEventListener("click", (e) => {
-      if (e.target === drawer) {
-        drawer.classList.remove("open");
-        drawer.setAttribute("aria-hidden", "true");
       }
-    });
 
-    document.getElementById("saveSlotsBtn").addEventListener("click", () => {
-      const next = {};
-      document.querySelectorAll("[data-slot-input]").forEach((input) => {
-        next[input.dataset.slotInput] = input.value.trim();
-      });
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-      applyLinksToPage();
-      renderDrawer();
-    });
+      function writeStorage(key, value) {
+        try {
+          window.localStorage.setItem(key, JSON.stringify(value));
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
 
-    document.getElementById("exportSlotsBtn").addEventListener("click", () => {
-      const links = loadLinks();
-      const snippet =
-        "const SECTION3_WHOP_LINKS = " + JSON.stringify(links, null, 2) + ";
+      function loadLinks() {
+        const stored = readStorage(STORAGE_KEY, null);
+        return stored && typeof stored === "object" ? stored : memoryLinks;
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function applyLinksToPage() {
+        const links = loadLinks();
+        document.querySelectorAll("[data-whop-link]").forEach((el) => {
+          const key = el.getAttribute("data-whop-link");
+          const url = (links[key] || "").trim();
+          if (url) {
+            el.href = url;
+            el.target = "_blank";
+            el.rel = "noopener noreferrer";
+          } else {
+            el.href = "#courtside";
+            el.removeAttribute("target");
+          }
+        });
+      }
+
+      function renderRack() {
+        const rackTrack = document.getElementById("rackTrack");
+        if (!rackTrack) return;
+        const filtered = currentFilter === "all"
+          ? RACK_ITEMS
+          : RACK_ITEMS.filter((item) => item.cat === currentFilter);
+        const list = filtered.length ? filtered : RACK_ITEMS;
+        const doubled = list.concat(list);
+        rackTrack.innerHTML = doubled.map((item) => (
+          '<div class="rack-item">' +
+            '<div>' +
+              '<div class="rack-cat">' + escapeHtml(item.cat) + '</div>' +
+              '<h3 class="rack-title">' + escapeHtml(item.title) + '</h3>' +
+            '</div>' +
+            '<div class="rack-meta">' + escapeHtml(item.meta) + '</div>' +
+          '</div>'
+        )).join("");
+      }
+
+      function bindRackControls() {
+        document.querySelectorAll("[data-filter]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll("[data-filter]").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            currentFilter = btn.getAttribute("data-filter") || "all";
+            renderRack();
+          });
+        });
+
+        const rackTrack = document.getElementById("rackTrack");
+        document.querySelectorAll("[data-motion]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll("[data-motion]").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            if (!rackTrack) return;
+            const mode = btn.getAttribute("data-motion");
+            rackTrack.classList.remove("paused");
+            if (mode === "calm") rackTrack.style.setProperty("--rack-duration", "62s");
+            if (mode === "live") rackTrack.style.setProperty("--rack-duration", "32s");
+            if (mode === "hold") rackTrack.classList.add("paused");
+          });
+        });
+      }
+
+      function updateCountdown() {
+        const targetMs = Date.UTC(2027, 7, 20, 18, 0, 0);
+        const diff = Math.max(0, targetMs - Date.now());
+        const d = document.getElementById("cdDays");
+        const h = document.getElementById("cdHours");
+        const m = document.getElementById("cdMins");
+        if (d) d.textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+        if (h) h.textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
+        if (m) m.textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+      }
+
+      function renderDrawer() {
+        const slotRows = document.getElementById("slotRows");
+        if (!slotRows) return;
+        const links = loadLinks();
+        slotRows.innerHTML = WHOP_SLOTS.map((slot) => {
+          const val = links[slot.key] || "";
+          const isLive = Boolean(val.trim());
+          return (
+            '<div class="slot-row">' +
+              '<div class="slot-top">' +
+                '<span>' + escapeHtml(slot.label) + '</span>' +
+                '<span class="' + (isLive ? "badge-live" : "badge-staged") + '">' + (isLive ? "Live URL" : "Staged") + '</span>' +
+              '</div>' +
+              '<input type="url" data-slot-input="' + escapeHtml(slot.key) + '" value="' + escapeHtml(val) + '" placeholder="https://whop.com/checkout/..." style="padding:9px 11px; border-radius:10px; border:1px solid var(--hairline); font-family:inherit; font-size:0.84rem;" />' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      function bindDrawer() {
+        const drawer = document.getElementById("stagerDrawer");
+        const openBtn = document.getElementById("openStagerBtn");
+        const closeBtn = document.getElementById("closeStagerBtn");
+        const saveBtn = document.getElementById("saveSlotsBtn");
+        const exportBtn = document.getElementById("exportSlotsBtn");
+
+        if (openBtn && drawer) {
+          openBtn.addEventListener("click", () => {
+            renderDrawer();
+            drawer.classList.add("open");
+            drawer.setAttribute("aria-hidden", "false");
+          });
+        }
+        if (closeBtn && drawer) {
+          closeBtn.addEventListener("click", () => {
+            drawer.classList.remove("open");
+            drawer.setAttribute("aria-hidden", "true");
+          });
+        }
+        if (drawer) {
+          drawer.addEventListener("click", (e) => {
+            if (e.target === drawer) {
+              drawer.classList.remove("open");
+              drawer.setAttribute("aria-hidden", "true");
+            }
+          });
+        }
+        if (saveBtn) {
+          saveBtn.addEventListener("click", () => {
+            const next = {};
+            document.querySelectorAll("[data-slot-input]").forEach((input) => {
+              next[input.getAttribute("data-slot-input")] = input.value.trim();
+            });
+            memoryLinks = next;
+            writeStorage(STORAGE_KEY, next);
+            applyLinksToPage();
+            renderDrawer();
+          });
+        }
+        if (exportBtn) {
+          exportBtn.addEventListener("click", () => {
+            const links = loadLinks();
+            const exportBox = document.getElementById("exportBox");
+            if (exportBox) {
+              exportBox.value =
+                "const SECTION3_WHOP_LINKS = " + JSON.stringify(links, null, 2) + ";
 " +
-        "localStorage.setItem('section3_whop_links_v1', JSON.stringify(SECTION3_WHOP_LINKS));";
-      document.getElementById("exportBox").value = snippet;
-    });
+                "localStorage.setItem('section3_whop_links_v1', JSON.stringify(SECTION3_WHOP_LINKS));";
+            }
+          });
+        }
+      }
 
-    // Courtside form
-    document.getElementById("courtsideForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const entry = {
-        email: document.getElementById("csEmail").value.trim(),
-        phone: document.getElementById("csPhone").value.trim(),
-        gamerTag: document.getElementById("csTag").value.trim(),
-        savedAt: new Date().toISOString()
-      };
-      const existing = JSON.parse(localStorage.getItem(COURTSIDE_KEY) || "[]");
-      existing.push(entry);
-      localStorage.setItem(COURTSIDE_KEY, JSON.stringify(existing));
-      document.getElementById("csStatus").textContent = `Saved ${entry.gamerTag} locally for Courtside 2K alerts.`;
-      e.target.reset();
-    });
+      function bindCourtsideForm() {
+        const form = document.getElementById("courtsideForm");
+        if (!form) return;
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const entry = {
+            email: (document.getElementById("csEmail")?.value || "").trim(),
+            phone: (document.getElementById("csPhone")?.value || "").trim(),
+            gamerTag: (document.getElementById("csTag")?.value || "").trim(),
+            savedAt: new Date().toISOString()
+          };
+          const existing = readStorage(COURTSIDE_KEY, memoryCourtside);
+          const list = Array.isArray(existing) ? existing.slice() : [];
+          list.push(entry);
+          memoryCourtside = list;
+          writeStorage(COURTSIDE_KEY, list);
+          const status = document.getElementById("csStatus");
+          if (status) status.textContent = "Saved " + entry.gamerTag + " locally for Courtside 2K alerts.";
+          form.reset();
+        });
+      }
 
-    renderRack();
-    applyLinksToPage();
+      function init() {
+        renderRack();
+        bindRackControls();
+        updateCountdown();
+        setInterval(updateCountdown, 60000);
+        bindDrawer();
+        bindCourtsideForm();
+        applyLinksToPage();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
   </script>
 </body>
 </html>
