@@ -249,38 +249,46 @@
       border-color: rgba(126, 107, 156, 0.4);
     }
 
-    /* Sliding Garment Rack */
+    /* Floating Garment Rack Transition */
     .rack-viewport {
       margin-top: 16px;
-      overflow: hidden;
+      padding: 18px;
       border-radius: var(--radius-md);
       border: 1px solid var(--hairline);
-      background: rgba(255, 255, 255, 0.44);
-      mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
-      -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+      background:
+        radial-gradient(circle at 20% 25%, rgba(164, 144, 198, 0.22), transparent 55%),
+        radial-gradient(circle at 80% 75%, rgba(226, 212, 202, 0.35), transparent 60%),
+        rgba(255, 255, 255, 0.48);
       position: relative;
       z-index: 1;
+      overflow: hidden;
     }
 
     .rack-track {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 14px;
-      padding: 16px;
-      width: max-content;
-      animation: rackScroll var(--rack-duration, 34s) linear infinite;
+      transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+      will-change: opacity, transform, filter;
     }
 
-    .rack-track.paused { animation-play-state: paused; }
+    .rack-track.is-transitioning {
+      opacity: 0;
+      transform: translateY(10px) scale(0.988);
+      filter: blur(5px);
+    }
 
-    @keyframes rackScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+    .rack-track.paused .rack-item {
+      animation-play-state: paused;
+    }
+
+    @keyframes rackFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
     }
 
     .rack-item {
-      width: 220px;
-      flex: 0 0 auto;
-      padding: 16px;
+      padding: 16px 18px;
       border-radius: var(--radius-md);
       background: var(--surface-strong);
       border: 1px solid var(--hairline);
@@ -288,7 +296,13 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 10px;
+      box-shadow: 0 12px 28px rgba(56, 46, 74, 0.06);
+      animation: rackFloat var(--float-duration, 5.2s) ease-in-out infinite;
     }
+
+    .rack-item:nth-child(2) { animation-delay: -1.1s; }
+    .rack-item:nth-child(3) { animation-delay: -2.3s; }
+    .rack-item:nth-child(4) { animation-delay: -3.4s; }
 
     .rack-cat {
       font-size: 0.68rem;
@@ -307,6 +321,14 @@
     .rack-meta {
       font-size: 0.78rem;
       color: var(--muted);
+    }
+
+    @media (max-width: 900px) {
+      .rack-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 540px) {
+      .rack-track { grid-template-columns: 1fr; }
     }
 
     /* Sections */
@@ -781,23 +803,61 @@
         });
       }
 
-      function renderRack() {
-        const rackTrack = document.getElementById("rackTrack");
-        if (!rackTrack) return;
+      let rackTimer = null;
+      let rackPage = 0;
+      let rackSpeedMs = 4200;
+      let rackPaused = false;
+
+      function getFilteredRackItems() {
         const filtered = currentFilter === "all"
           ? RACK_ITEMS
           : RACK_ITEMS.filter((item) => item.cat === currentFilter);
-        const list = filtered.length ? filtered : RACK_ITEMS;
-        const doubled = list.concat(list);
-        rackTrack.innerHTML = doubled.map((item) => (
-          '<div class="rack-item">' +
-            '<div>' +
-              '<div class="rack-cat">' + escapeHtml(item.cat) + '</div>' +
-              '<h3 class="rack-title">' + escapeHtml(item.title) + '</h3>' +
-            '</div>' +
-            '<div class="rack-meta">' + escapeHtml(item.meta) + '</div>' +
-          '</div>'
-        )).join("");
+        return filtered.length ? filtered : RACK_ITEMS;
+      }
+
+      function renderRack(animate) {
+        const rackTrack = document.getElementById("rackTrack");
+        if (!rackTrack) return;
+
+        const items = getFilteredRackItems();
+        const pageSize = 4;
+        const totalPages = Math.max(1, Math.ceil(items.length / pageSize));
+        rackPage = rackPage % totalPages;
+
+        const slice = [];
+        for (let i = 0; i < pageSize; i++) {
+          slice.push(items[(rackPage * pageSize + i) % items.length]);
+        }
+
+        const applyContent = () => {
+          rackTrack.innerHTML = slice.map((item) => (
+            '<div class="rack-item">' +
+              '<div>' +
+                '<div class="rack-cat">' + escapeHtml(item.cat) + '</div>' +
+                '<h3 class="rack-title">' + escapeHtml(item.title) + '</h3>' +
+              '</div>' +
+              '<div class="rack-meta">' + escapeHtml(item.meta) + '</div>' +
+            '</div>'
+          )).join("");
+          rackTrack.classList.toggle("paused", rackPaused);
+          rackTrack.classList.remove("is-transitioning");
+        };
+
+        if (animate) {
+          rackTrack.classList.add("is-transitioning");
+          window.setTimeout(applyContent, 240);
+        } else {
+          applyContent();
+        }
+      }
+
+      function scheduleRackCycle() {
+        if (rackTimer) window.clearInterval(rackTimer);
+        if (rackPaused) return;
+        rackTimer = window.setInterval(() => {
+          rackPage += 1;
+          renderRack(true);
+        }, rackSpeedMs);
       }
 
       function bindRackControls() {
@@ -806,7 +866,9 @@
             document.querySelectorAll("[data-filter]").forEach((b) => b.classList.remove("active"));
             btn.classList.add("active");
             currentFilter = btn.getAttribute("data-filter") || "all";
-            renderRack();
+            rackPage = 0;
+            renderRack(true);
+            scheduleRackCycle();
           });
         });
 
@@ -815,12 +877,20 @@
           btn.addEventListener("click", () => {
             document.querySelectorAll("[data-motion]").forEach((b) => b.classList.remove("active"));
             btn.classList.add("active");
-            if (!rackTrack) return;
             const mode = btn.getAttribute("data-motion");
-            rackTrack.classList.remove("paused");
-            if (mode === "calm") rackTrack.style.setProperty("--rack-duration", "62s");
-            if (mode === "live") rackTrack.style.setProperty("--rack-duration", "32s");
-            if (mode === "hold") rackTrack.classList.add("paused");
+            if (mode === "calm") {
+              rackPaused = false;
+              rackSpeedMs = 6800;
+              if (rackTrack) rackTrack.style.setProperty("--float-duration", "7.5s");
+            } else if (mode === "live") {
+              rackPaused = false;
+              rackSpeedMs = 4200;
+              if (rackTrack) rackTrack.style.setProperty("--float-duration", "5.2s");
+            } else if (mode === "hold") {
+              rackPaused = true;
+            }
+            if (rackTrack) rackTrack.classList.toggle("paused", rackPaused);
+            scheduleRackCycle();
           });
         });
       }
@@ -932,7 +1002,8 @@
       }
 
       function init() {
-        renderRack();
+        renderRack(false);
+        scheduleRackCycle();
         bindRackControls();
         updateCountdown();
         setInterval(updateCountdown, 60000);
